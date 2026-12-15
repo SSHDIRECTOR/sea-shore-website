@@ -1,0 +1,53 @@
+---
+// A strip of real room photos from our homes, each at its true shape, with a
+// "Fig." caption. Without JavaScript (and on phones, small or low-powered
+// devices, or with reduced motion) it is a native, keyboard-scrollable row
+// with scroll snapping. On capable desktops motion.ts pins the section and
+// scroll moves the strip sideways, with a counter and a slow push into each
+// photo. Captions name the room only: never the area or the address.
+// Pass `photos` to show another set (a home's own photos); `firstFig` sets
+// the first "Fig." number.
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import bedroom2 from '../assets/rooms/bedroom-2.jpg';
+import bedroom3 from '../assets/rooms/bedroom-3.jpg';
+import lounge2 from '../assets/rooms/lounge-2.jpg';
+import kitchen from '../assets/rooms/kitchen.jpg';
+import bathroom from '../assets/rooms/bathroom.jpg';
+
+interface Props { photos?: { img: ImageMetadata; caption: string; alt: string }[]; firstFig?: number; label?: string }
+const defaults = [
+  { img: kitchen, caption: 'Kitchen', alt: 'A kitchen with dark units, a wooden worktop, black tiles and a freestanding cooker.' },
+  { img: bedroom3, caption: 'Bedroom', alt: 'A double bedroom with a navy throw, a skylight and a wooden wardrobe.' },
+  { img: lounge2, caption: 'Shared lounge', alt: 'A large carpeted lounge with two sofas, an armchair and doors to the garden.' },
+  { img: bedroom2, caption: 'Bedroom', alt: 'A bedroom with a double bed, a radiator under the window and vertical blinds.' },
+  { img: bathroom, caption: 'Bathroom', alt: 'A tiled bathroom with a bath and a glass shower screen.' },
+];
+const { photos = defaults, firstFig = 2, label = 'Photos of rooms in our homes' } = Astro.props;
+---
+<div class="gallery" data-gallery>
+  <ul class="gallery__track" tabindex="0" aria-label={label} data-lenis-prevent-horizontal>
+    {photos.map((p, i) => {
+      const landscape = p.img.width > p.img.height;
+      return (
+        <li class:list={['gallery__item', landscape ? 'is-wide' : 'is-tall']}>
+          <figure>
+            <div class="frame">
+              <Picture
+                src={p.img}
+                alt={p.alt}
+                formats={['avif', 'webp']}
+                widths={landscape ? [600, 1000, 1600] : [400, 700, 1000]}
+                sizes={landscape ? '(min-width: 56rem) 52vw, 86vw' : '(min-width: 56rem) 30vw, 64vw'}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption class="fig"><span class="fig__n">Fig. {String(i + firstFig).padStart(2, '0')}</span> {p.caption}</figcaption>
+          </figure>
+        </li>
+      );
+    })}
+  </ul>
+  <p class="gallery__count" aria-hidden="true"><span data-gallery-count>01</span> / {String(photos.length).padStart(2, '0')}</p>
+</div>

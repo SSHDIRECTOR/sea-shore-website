@@ -1,0 +1,54 @@
+---
+// Policies and procedures: each document as a PDF to open or download.
+// The list lives in src/data/policies.ts; the files in public/documents/.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Section from '../components/Section.astro';
+import Icon from '../components/Icon.astro';
+import { policies, policyGroups } from '../data/policies';
+
+const groups = (Object.keys(policyGroups) as (keyof typeof policyGroups)[]).map((key, i) => ({
+  key,
+  n: String(i + 1).padStart(2, '0'),
+  label: policyGroups[key],
+  docs: policies.filter((p) => p.group === key),
+}));
+---
+<Base
+  title="Policies and procedures"
+  description="Read or download Sea Shore Housing's policies and procedures, including the customer handbook, complaints, safeguarding and referrals."
+>
+  <PageHead
+    title="Policies and procedures"
+    kicker="Documents"
+    lede="Read or download how we run our homes and services. Each document opens as a PDF. Ask us if you need one in large print, another language or another format."
+  />
+
+  {groups.map((g, gi) => (
+    <Section n={g.n} label={g.label} labelledby={`docs-${g.key}`} tone={gi % 2 ? 'sand' : 'paper'}>
+      <div class="sec__head">
+        <h2 id={`docs-${g.key}`} data-split>{g.label}</h2>
+      </div>
+      <ul class="doc-list">
+        {g.docs.map((d) => (
+          <li data-reveal>
+            <a href={`/documents/${d.file}`} download>
+              <Icon name="file" class="doc-list__icon" />
+              <span class="doc-list__title">{d.title}</span>
+              <span class="doc-list__summary">{d.summary}</span>
+              <span class="doc-list__meta">PDF, {d.pages} pages, {d.kb} KB</span>
+              <span class="doc-list__action"><Icon name="download" size={20} /> Download</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  ))}
+
+  <Section n={String(groups.length + 1).padStart(2, '0')} label="Other formats" labelledby="formats-h">
+    <div class="sec__head">
+      <h2 id="formats-h" data-split>Need a document in another format?</h2>
+      <p>We can provide any of these documents in large print, another language or another accessible format. <a href="/contact/">Contact us</a> or <a href="/request-a-callback/">ask us to call you back</a>.</p>
+    </div>
+  </Section>
+</Base>

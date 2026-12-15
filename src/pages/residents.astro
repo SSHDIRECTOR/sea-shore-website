@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import Fact from '../components/Fact.astro';
+import Copy from '../components/Copy.astro';
+import Icon from '../components/Icon.astro';
+import PageHead from '../components/PageHead.astro';
+import ContactRoutes from '../components/ContactRoutes.astro';
+import { site } from '../data/site';
+---
+<Base title="I live here: repairs, help and complaints" description="Already living with Sea Shore Housing? Get urgent help, report a repair, raise a safeguarding concern or make a complaint.">
+  <PageHead title="I live here" lede="Get a repair, urgent help, or make a complaint." />
+
+  <section class="band" style="padding-bottom:2rem">
+    <div class="wrap">
+      <ul class="tiles">
+        <li class="tile tile--urgent"><span class="tile-icon"><Icon name="alert" /></span><a href="#urgent">Urgent help</a></li>
+        <li class="tile"><span class="tile-icon"><Icon name="wrench" /></span><a href="#repairs">Report a repair</a></li>
+        <li class="tile"><span class="tile-icon"><Icon name="shield" /></span><a href="#safeguarding">Worried about someone</a></li>
+        <li class="tile"><span class="tile-icon"><Icon name="chat" /></span><a href="#complaints">Make a complaint</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:1rem">
+    <div class="wrap split split--wide-left" style="align-items:start">
+      <div>
+        <h2 id="urgent">Urgent help</h2>
+        <div class="urgent" style="margin-top:0"><p><strong>If someone is in immediate danger, call 999.</strong></p><p>For urgent problems out of hours: <Fact fact={site.urgent} /></p></div>
+
+        <h2 id="repairs" style="margin-top:2.5rem">Report a repair</h2>
+        <Copy note="How residents report repairs, what counts as an emergency repair and when the inbox is monitored." />
+
+        <h2 id="safeguarding" style="margin-top:2.5rem">Worried about someone’s safety</h2>
+        <Copy note="Safeguarding contact route, approved by the service lead." />
+
+        <h2 id="complaints" style="margin-top:2.5rem">Make a complaint</h2>
+        <Copy note="Complaints process and independent escalation route. Kept separate from referrals." />
+        <p>Read our <a href="/documents/complaints-policy-and-procedure.pdf" download>complaints policy and procedure (PDF)</a>, the <a href="/documents/customer-handbook.pdf" download>customer handbook (PDF)</a> and our other <a href="/policies/">policies and procedures</a>.</p>
+      </div>
+      <ContactRoutes heading="Contact the team" />
+    </div>
+  </section>
+</Base>

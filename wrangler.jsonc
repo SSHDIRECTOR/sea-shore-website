@@ -1,0 +1,21 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Local and staging only. No routes or custom domains: seashorehousing.co.uk
+  // stays off this deployment until release authorisation (docs/backlog.md B-17).
+  "name": "sea-shore-public",
+  "main": "@astrojs/cloudflare/entrypoints/server",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "binding": "ASSETS",
+    // No `not_found_handling`: with "404-page" the asset layer answers browser
+    // navigations to server-rendered routes (e.g. /request-a-callback/) with the
+    // 404 page before the Worker runs. Unmatched paths go to the Worker, which
+    // serves Astro's 404 (ADR-002).
+    "directory": "./dist"
+  },
+  // Production alternate URLs could bypass hostname controls (implementation plan).
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "upload_source_maps": true
+}

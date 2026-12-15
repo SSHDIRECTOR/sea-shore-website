@@ -1,0 +1,154 @@
+---
+// Homepage, editorial system: a 12-column grid, numbered sections with drawn
+// rules, real photos framed with "Fig." captions, and ruled lists instead of
+// cards. Every section reads completely without JavaScript.
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Fact from '../components/Fact.astro';
+import Copy from '../components/Copy.astro';
+import Icon from '../components/Icon.astro';
+import Faq from '../components/Faq.astro';
+import HomeHero from '../components/HomeHero.astro';
+import RoomGallery from '../components/RoomGallery.astro';
+import Section from '../components/Section.astro';
+import { site } from '../data/site';
+import bedroom4 from '../assets/rooms/bedroom-4.jpg';
+import kitchen2 from '../assets/rooms/kitchen-2.jpg';
+
+const support = [
+  'e.g. budgeting and bills',
+  'e.g. managing a tenancy',
+  'e.g. wellbeing and health appointments',
+  'e.g. education, training or work',
+];
+const steps = [
+  { title: 'Get in touch', text: 'Request a callback or phone us. Tell us a safe time to contact you.' },
+  { title: 'We call you', text: 'A member of staff talks through what you need.', ph: '[Response time to confirm]' },
+  { title: 'Meet and view', ph: '[Assessment and viewing steps to confirm]' },
+  { title: 'Move in with support', ph: '[Moving-in steps to confirm]' },
+];
+---
+<Base title="Supported housing" description="Sea Shore Housing provides supported housing for adults in Birmingham. Find out if we can help, refer someone you support, or get help if you live with us.">
+  <HomeHero />
+
+  <!-- 01 Inside our homes: real photos, horizontal strip -->
+  <Section n="01" label="Inside our homes" labelledby="homes-h" class="sec--gallery">
+    <div class="sec__head">
+      <h2 id="homes-h" data-split>Real rooms, in the homes we run</h2>
+      <p>Every photo here was taken in one of our homes. We do not publish addresses or live room availability. <a href="/accommodation/">Ask us what is available</a>.</p>
+    </div>
+    <RoomGallery slot="after" />
+  </Section>
+
+  <!-- 02 How it works: timeline with a scroll-drawn progress line -->
+  <Section n="02" label="How it works" labelledby="how-h" tone="sand">
+    <div class="sec__head">
+      <h2 id="how-h" data-split>From first contact to moving in</h2>
+      <p>No forms to fill in about your situation online. We talk it through with you.</p>
+    </div>
+    <ol class="steps" data-steps>
+      <span class="steps__line" aria-hidden="true"><span class="steps__progress" data-steps-progress></span></span>
+      {steps.map((s, i) => (
+        <li class="steps__item" data-reveal>
+          <span class="steps__n">{String(i + 1).padStart(2, '0')}</span>
+          <div>
+            <h3>{s.title}</h3>
+            <p>{s.text} {s.ph && <span class="ph">{s.ph}</span>}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </Section>
+
+  <!-- 03 Support: ruled list beside a framed photo with gentle depth -->
+  <Section n="03" label="Support" labelledby="support-h">
+    <div class="split-photo">
+      <div>
+        <div class="sec__head">
+          <h2 id="support-h" data-split>Support we offer</h2>
+          <Copy note="One sentence on how support is arranged, signed off by the service lead." />
+        </div>
+        <ol class="ruled-list">
+          {support.map((s, i) => (
+            <li data-reveal>
+              <span class="ruled-list__num">{String(i + 1).padStart(2, '0')}</span>
+              <div><h3><span class="ph">[Support area to confirm]</span></h3><p>{s}</p></div>
+            </li>
+          ))}
+        </ol>
+        <p class="more"><a class="text-link" href="/support/">More about support <Icon name="arrow" size={18} /></a></p>
+      </div>
+      <figure class="split-photo__fig">
+        <div class="frame frame--deep" data-curtain data-parallax>
+          <Picture src={kitchen2} alt="A long shared kitchen with grey units, a gas hob and a glazed door at the far end." formats={['avif', 'webp']} widths={[500, 800, 1100]} sizes="(min-width: 56rem) 34vw, 100vw" loading="lazy" decoding="async" />
+          <span class="curtain" aria-hidden="true"></span>
+        </div>
+        <figcaption class="fig"><span class="fig__n">Fig. 07</span> A shared kitchen</figcaption>
+      </figure>
+    </div>
+  </Section>
+
+  <!-- 04 Professionals -->
+  <Section n="04" label="Referrals" labelledby="pro-h" tone="navy">
+    <div class="index-split index-split--tight">
+      <div>
+        <h2 id="pro-h" data-split>Referring someone you support?</h2>
+        <p>Start with a quick callback request. We agree a secure way to share referral details with you. Do not send case details through this website.</p>
+        <div class="button-row" style="margin-top:1.75rem">
+          <a class="button button--light" href="/request-a-callback/?type=professional" data-magnetic>Start a referral</a>
+          <a class="button button--ghost" href="/refer-someone/">Referral criteria</a>
+        </div>
+      </div>
+      <ul class="tick-list ruled-ticks">
+        <li data-reveal><Icon name="check" /> <span><span class="ph">[Who can refer, to confirm]</span></span></li>
+        <li data-reveal><Icon name="check" /> <span><span class="ph">[Referral criteria, to confirm]</span></span></li>
+        <li data-reveal><Icon name="check" /> <span>A named contact follows up with you</span></li>
+      </ul>
+    </div>
+  </Section>
+
+  <!-- 05 Residents -->
+  <Section n="05" label="Residents" labelledby="res-h">
+    <div class="sec__head"><h2 id="res-h" data-split>Already living with us? Get help quickly</h2></div>
+    <ul class="link-index">
+      <li class="link-index--urgent" data-reveal><a href="/residents/#urgent"><Icon name="alert" /> Urgent help <Icon name="arrow" class="link-index__arrow" /></a></li>
+      <li data-reveal><a href="/residents/#repairs"><Icon name="wrench" /> Report a repair <Icon name="arrow" class="link-index__arrow" /></a></li>
+      <li data-reveal><a href="/residents/#safeguarding"><Icon name="shield" /> Worried about someone <Icon name="arrow" class="link-index__arrow" /></a></li>
+      <li data-reveal><a href="/residents/#complaints"><Icon name="chat" /> Make a complaint <Icon name="arrow" class="link-index__arrow" /></a></li>
+    </ul>
+  </Section>
+
+  <!-- 06 Areas and questions -->
+  <Section n="06" label="Areas and questions" labelledby="faq-h" tone="sand">
+    <div class="index-split index-split--tight">
+      <div>
+        <h2 id="faq-h" data-split>Common questions</h2>
+        <p>We have housing in <Fact fact={site.area} />. We never publish the addresses of our homes, to keep residents safe.</p>
+        <p class="more"><a class="text-link" href="/faqs/">All questions and answers <Icon name="arrow" size={18} /></a></p>
+      </div>
+      <div data-reveal>
+        <Faq items={[
+          { q: 'Who can apply?' },
+          { q: 'How much does it cost, and can Housing Benefit help?' },
+          { q: 'Can I see a room before I decide?' },
+          { q: 'What support will I get?' },
+          { q: 'Do I need a referral from a professional?' },
+        ]} />
+      </div>
+    </div>
+  </Section>
+
+  <!-- Closing: a full-width room with the call to action set on paper -->
+  <section class="closing" aria-labelledby="cta-h">
+    <div class="closing__media" data-parallax>
+      <Picture src={bedroom4} alt="" formats={['avif', 'webp']} widths={[800, 1200, 1500]} sizes="100vw" loading="lazy" decoding="async" />
+    </div>
+    <div class="wrap closing__grid">
+      <div class="closing__panel" data-reveal>
+        <h2 id="cta-h">Ready to talk?</h2>
+        <p>Tell us a safe time and we will call you. Or phone <Fact fact={site.phone} />, <Fact fact={site.hours} />.</p>
+        <a class="button" href="/request-a-callback/" data-magnetic>Request a callback <Icon name="arrow" size={20} /></a>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.avif binary
+*.woff2 binary
+# Windows batch files need CRLF (labels/goto misbehave with LF)
+*.cmd text eol=crlf

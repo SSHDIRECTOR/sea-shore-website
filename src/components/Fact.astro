@@ -1,0 +1,9 @@
+---
+// Renders a site fact; placeholders get the visible "to confirm" treatment.
+import type { Fact } from '../data/site';
+interface Props { fact: Fact }
+const { fact } = Astro.props;
+---
+{fact.placeholder
+  ? <span class="ph">[{fact.value}]</span>
+  : fact.href ? <a href={fact.href}>{fact.value}</a> : <span>{fact.value}</span>}

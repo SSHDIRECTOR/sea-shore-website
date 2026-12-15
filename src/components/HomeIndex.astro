@@ -1,0 +1,43 @@
+---
+// Ruled index of homes (Accommodation, Find housing). One row per property in
+// src/content/properties. Straight lines, no cards, no shadows (owner's rules).
+// `compact` drops the photos for a short list.
+import { Picture } from 'astro:assets';
+import Icon from './Icon.astro';
+import type { Property } from '../lib/properties';
+
+interface Props { homes: Property[]; compact?: boolean }
+const { homes, compact = false } = Astro.props;
+const bedrooms = (n?: number) => (n ? `${n} ${n === 1 ? 'bedroom' : 'bedrooms'}` : undefined);
+---
+<ol class:list={['prop-index', compact && 'prop-index--compact']}>
+  {homes.map((h, i) => {
+    const p = h.data;
+    const main = p.photos[0];
+    return (
+      <li data-reveal>
+        <a href={`/accommodation/${h.id}/`}>
+          <span class="prop-index__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          {!compact && (
+            <span class="prop-index__photo">
+              {main
+                ? <Picture src={main.file} alt="" formats={['avif', 'webp']} widths={[320, 640]} sizes="(min-width: 46rem) 14rem, 90vw" loading="lazy" decoding="async" />
+                : <span class="prop-index__nophoto">Photos to follow</span>}
+            </span>
+          )}
+          <span class="prop-index__body">
+            <span class="prop-index__title">
+              {!p.published && <span class="prop-tag">Draft</span>}
+              {p.name}
+            </span>
+            {!compact && <span class="prop-index__text">{p.summary}</span>}
+            <span class="prop-index__meta">
+              {[p.area, p.type, bedrooms(p.bedrooms)].filter(Boolean).map((m) => <span>{m}</span>)}
+            </span>
+          </span>
+          <Icon name="arrow" class="prop-index__arrow" />
+        </a>
+      </li>
+    );
+  })}
+</ol>

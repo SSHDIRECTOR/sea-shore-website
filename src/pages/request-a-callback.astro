@@ -1,0 +1,147 @@
+---
+// Callback form (B-10 preview). Server-rendered so it works without JavaScript.
+// PREVIEW: nothing is saved yet (B-11) and Turnstile is not wired in.
+import Base from '../layouts/Base.astro';
+import Fact from '../components/Fact.astro';
+import { site } from '../data/site';
+import { validateCallback, readFormCapped, newReference, type FieldName } from '../lib/callback';
+
+export const prerender = false;
+
+Astro.response.headers.set('Cache-Control', 'no-store');
+Astro.response.headers.set('X-Robots-Tag', 'noindex');
+
+type Values = Record<string, string>;
+let values: Values = { requestType: Astro.url.searchParams.get('type') === 'professional' ? 'professional' : 'housing', safeTime: '' };
+let errors: Partial<Record<FieldName, string>> = {};
+let reference: string | null = null;
+let failure: string | null = null;
+
+if (Astro.request.method === 'POST') {
+  const form = await readFormCapped(Astro.request);
+  if (form === 'too_large' || form === 'bad_type') {
+    Astro.response.status = form === 'too_large' ? 413 : 415;
+    failure = 'We could not read your request. Please try again or phone us.';
+  } else {
+    values = Object.fromEntries([...form.entries()].map(([k, v]) => [k, String(v)]));
+    const result = validateCallback(form);
+    if (result.ok) {
+      reference = newReference();
+      console.log(JSON.stringify({ event: 'callback_valid', requestType: result.value.requestType }));
+    } else {
+      errors = result.errors;
+      Astro.response.status = 400;
+      console.log(JSON.stringify({ event: 'callback_invalid', fields: Object.keys(errors) }));
+    }
+  }
+}
+
+const submissionKey = values.submissionKey && !errors.submissionKey ? values.submissionKey : crypto.randomUUID();
+
+// Order matches the page, so the error summary reads top to bottom.
+const order: { field: FieldName; target: string }[] = [
+  { field: 'requestType', target: 'requestType-housing' },
+  { field: 'preferredName', target: 'preferredName' },
+  { field: 'contactMethod', target: 'contactMethod-phone' },
+  { field: 'contactValue', target: 'contactValue' },
+  { field: 'safeTime', target: 'safeTime' },
+  { field: 'leaveMessage', target: 'leaveMessage-yes' },
+  { field: 'submissionKey', target: 'preferredName' },
+];
+const summary = order.filter((o) => errors[o.field]);
+const hasErrors = summary.length > 0;
+const cls = (f: FieldName) => (errors[f] ? 'field has-error' : 'field');
+const describedBy = (f: FieldName, hint?: string) => [hint, errors[f] ? `${f}-error` : undefined].filter(Boolean).join(' ') || undefined;
+---
+<Base title={reference ? 'Request sent' : `${hasErrors ? 'Error: ' : ''}Request a callback`} description="Ask Sea Shore Housing to call you back at a time that is safe for you." noindex actions={false}>
+  <div class="band band--sea" style="padding-top:2rem">
+  <div class="wrap narrow">
+  <div class="form-card">
+    {reference ? (
+      <>
+        <div class="panel-success">
+          <h1>Request sent</h1>
+          <p>Your reference is<br /><span class="ref">{reference}</span></p>
+        </div>
+        <p class="ph-block"><strong>Preview only:</strong> this request was not saved. In the finished service, this page only appears after your request is stored.</p>
+        <h2>What happens next</h2>
+        <p>A member of staff will contact you at the time you told us is safe. <span class="ph">[When staff check requests, to confirm]</span></p>
+        <p>If you need to speak to someone sooner, call <Fact fact={site.phone} />, <Fact fact={site.hours} />.</p>
+        <p>If someone is in immediate danger, call 999.</p>
+      </>
+    ) : (
+      <>
+        {failure && <div class="error-summary" role="alert" tabindex="-1"><h2>There is a problem</h2><p>{failure}</p></div>}
+        {hasErrors && (
+          <div class="error-summary" role="alert" aria-labelledby="error-summary-title" tabindex="-1" id="error-summary">
+            <h2 id="error-summary-title">There is a problem</h2>
+            <ul>{summary.map((s) => <li><a href={`#${s.target}`}>{errors[s.field]}</a></li>)}</ul>
+          </div>
+        )}
+        <h1>Request a callback</h1>
+        <p>Tell us a safe way and time to contact you. A member of staff will get in touch. <span class="ph">[When staff check requests, to confirm]</span></p>
+        <p>Do not include details about your situation or health. We will ask about that when we speak to you.</p>
+        <p>You can also call <Fact fact={site.phone} />, <Fact fact={site.hours} />.</p>
+
+        <form method="post" action="/request-a-callback/" novalidate>
+          <input type="hidden" name="submissionKey" value={submissionKey} />
+
+          <fieldset class={cls('requestType')} aria-describedby={describedBy('requestType')}>
+            <legend>What do you need help with?</legend>
+            {errors.requestType && <span class="error-message" id="requestType-error"><span class="visually-hidden">Error:</span> {errors.requestType}</span>}
+            <label class="choice"><input type="radio" id="requestType-housing" name="requestType" value="housing" checked={values.requestType === 'housing'} /> I’m looking for housing</label>
+            <label class="choice"><input type="radio" id="requestType-professional" name="requestType" value="professional" checked={values.requestType === 'professional'} /> I’m a professional making a referral</label>
+          </fieldset>
+
+          <div class={cls('preferredName')}>
+            <label for="preferredName">What name should we use?</label>
+            <span class="hint" id="preferredName-hint">This can be a first name or a name you prefer.</span>
+            {errors.preferredName && <span class="error-message" id="preferredName-error">{errors.preferredName}</span>}
+            <input type="text" id="preferredName" name="preferredName" autocomplete="given-name" spellcheck="false" maxlength="60" value={values.preferredName ?? ''} aria-describedby={describedBy('preferredName', 'preferredName-hint')} aria-invalid={errors.preferredName ? 'true' : undefined} />
+          </div>
+
+          <fieldset class={cls('contactMethod')} aria-describedby={describedBy('contactMethod')}>
+            <legend>How should we contact you?</legend>
+            {errors.contactMethod && <span class="error-message" id="contactMethod-error">{errors.contactMethod}</span>}
+            <label class="choice"><input type="radio" id="contactMethod-phone" name="contactMethod" value="phone" checked={values.contactMethod === 'phone'} /> Phone</label>
+            <label class="choice"><input type="radio" id="contactMethod-email" name="contactMethod" value="email" checked={values.contactMethod === 'email'} /> Email</label>
+          </fieldset>
+
+          <div class={cls('contactValue')}>
+            <label for="contactValue">Phone number or email address</label>
+            <span class="hint" id="contactValue-hint">Only give a number or address that is safe for us to use.</span>
+            {errors.contactValue && <span class="error-message" id="contactValue-error">{errors.contactValue}</span>}
+            <input type="text" id="contactValue" name="contactValue" autocomplete="off" spellcheck="false" maxlength="254" value={values.contactValue ?? ''} aria-describedby={describedBy('contactValue', 'contactValue-hint')} aria-invalid={errors.contactValue ? 'true' : undefined} />
+          </div>
+
+          <div class={cls('safeTime')}>
+            <label for="safeTime">When is it safe to contact you?</label>
+            {errors.safeTime && <span class="error-message" id="safeTime-error">{errors.safeTime}</span>}
+            <select id="safeTime" name="safeTime" aria-describedby={describedBy('safeTime')} aria-invalid={errors.safeTime ? 'true' : undefined}>
+              <option value="" selected={!values.safeTime}>Choose a time</option>
+              <option value="any" selected={values.safeTime === 'any'}>Any time</option>
+              <option value="morning" selected={values.safeTime === 'morning'}>Morning</option>
+              <option value="afternoon" selected={values.safeTime === 'afternoon'}>Afternoon</option>
+              <option value="evening" selected={values.safeTime === 'evening'}>Evening</option>
+            </select>
+          </div>
+
+          <fieldset class={cls('leaveMessage')} aria-describedby={describedBy('leaveMessage', 'leaveMessage-hint')}>
+            <legend>Can we leave a message if you do not answer?</legend>
+            <span class="hint" id="leaveMessage-hint">We will only say we are returning your call.</span>
+            {errors.leaveMessage && <span class="error-message" id="leaveMessage-error">{errors.leaveMessage}</span>}
+            <label class="choice"><input type="radio" id="leaveMessage-yes" name="leaveMessage" value="yes" checked={values.leaveMessage === 'yes'} /> Yes</label>
+            <label class="choice"><input type="radio" id="leaveMessage-no" name="leaveMessage" value="no" checked={values.leaveMessage === 'no'} /> No</label>
+          </fieldset>
+
+          <p class="ph-block"><strong>Privacy wording to come:</strong> how we use these details and how long we keep them (D-06). <a href="/privacy/">Privacy notice</a></p>
+
+          <button class="button" type="submit">Send request</button>
+        </form>
+      </>
+    )}
+  </div>
+  </div>
+  </div>
+</Base>
+{hasErrors && <script is:inline>document.getElementById('error-summary')?.focus();</script>}

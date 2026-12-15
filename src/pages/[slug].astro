@@ -1,0 +1,31 @@
+---
+// Secondary pages: structure only until the editor supplies approved copy.
+import Base from '../layouts/Base.astro';
+import Copy from '../components/Copy.astro';
+import PhotoPlaceholder from '../components/PhotoPlaceholder.astro';
+import PageHead from '../components/PageHead.astro';
+
+export function getStaticPaths() {
+  const pages = [
+    { slug: 'support', title: 'Support', description: 'What support Sea Shore Housing offers residents, such as help with budgeting, managing a tenancy and wellbeing.', note: 'What support is offered (for example budgeting and tenancy support), how often and by whom.', photo: undefined },
+    { slug: 'about', title: 'About us', description: 'About Sea Shore Housing, a supported housing provider for adults in Birmingham.', note: 'Who Sea Shore is, the legal entity, and any accreditation once verified.', photo: undefined },
+    { slug: 'faqs', title: 'Questions and answers', description: 'Answers to common questions about Sea Shore Housing: who can apply, costs and Housing Benefit, viewing a room and the support you get.', note: 'Questions staff are asked most often, with answers signed off by the service lead.', photo: undefined },
+    { slug: 'privacy', title: 'Privacy notice', description: 'How Sea Shore Housing collects, uses and protects your personal information, and your rights.', note: 'Controller, purposes, lawful basis, retention and rights. Written and approved by the privacy lead (D-05, D-06).', photo: undefined },
+    { slug: 'accessibility', title: 'Accessibility statement', description: 'How accessible the Sea Shore Housing website is, and how to ask for information in another format.', note: 'Conformance status against WCAG 2.2 AA based on actual testing, known issues and how to request another format.', photo: undefined },
+    { slug: 'cookies', title: 'Cookies', description: 'The cookies the Sea Shore Housing website uses. We set no tracking cookies.', note: 'The site sets no tracking cookies. List any essential cookies once the final build is known.', photo: undefined },
+  ];
+  return pages.map((p) => ({ params: { slug: p.slug }, props: p }));
+}
+const { title, description, note, photo } = Astro.props;
+---
+<Base title={title} description={description}>
+  <PageHead title={title} />
+  <section class="band">
+    <div class:list={['wrap', photo && 'split']}>
+      <div>
+        <Copy note={note} />
+      </div>
+      {photo && <PhotoPlaceholder label={photo} />}
+    </div>
+  </section>
+</Base>

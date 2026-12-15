@@ -1,0 +1,23 @@
+---
+// B-04 holding page: no database, no login, no form. Also the rollback page.
+import Base from '../layouts/Base.astro';
+import Fact from '../components/Fact.astro';
+import ContactRoutes from '../components/ContactRoutes.astro';
+import { site } from '../data/site';
+---
+<Base title="Contact us" noindex bare>
+  <section class="hero">
+    <div class="wrap" style="grid-template-columns:1fr; padding-bottom:3rem">
+      <div>
+        <h1>Our new website is on its way</h1>
+        <p class="lede">You can still contact us about housing, referrals, or if you already live with us.</p>
+        <p class="hero-call">Call <Fact fact={site.phone} />, <Fact fact={site.hours} /></p>
+      </div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap narrow">
+      <ContactRoutes heading="How to contact us" />
+    </div>
+  </section>
+</Base>

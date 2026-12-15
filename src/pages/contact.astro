@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import PageHead from '../components/PageHead.astro';
+import ContactRoutes from '../components/ContactRoutes.astro';
+---
+<Base title="Contact us" description="Contact Sea Shore Housing by phone or email, or ask us to call you back at a time that is safe for you.">
+  <PageHead title="Contact us" lede="Phone, email, or ask us to call you at a time that is safe." />
+  <section class="band">
+    <div class="wrap split" style="align-items:start">
+      <ContactRoutes heading="Phone, email and urgent help" />
+      <div>
+        <div class="cta-band" style="grid-template-columns:1fr">
+          <div>
+            <h2>Request a callback</h2>
+            <p>Tell us a safe way and time to contact you, and a member of staff will get in touch.</p>
+          </div>
+          <a class="button" href="/request-a-callback/">Request a callback <Icon name="arrow" size={20} /></a>
+        </div>
+        <h2 style="margin-top:2rem">Complaints</h2>
+        <p><a class="text-link" href="/residents/#complaints">How to make a complaint <Icon name="arrow" size={18} /></a></p>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,88 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Fact from '../components/Fact.astro';
+import Copy from '../components/Copy.astro';
+import Icon from '../components/Icon.astro';
+import Faq from '../components/Faq.astro';
+import PageHead from '../components/PageHead.astro';
+import Section from '../components/Section.astro';
+import HomeIndex from '../components/HomeIndex.astro';
+import { site } from '../data/site';
+import { getProperties } from '../lib/properties';
+import bedroom2 from '../assets/rooms/bedroom-2.jpg';
+
+const homes = await getProperties();
+const steps = [
+  { title: 'Get in touch', text: 'Request a callback or phone us.' },
+  { title: 'We call you', text: 'At the time you told us is safe.' },
+  { title: 'Meet and view', ph: '[Steps to confirm]' },
+  { title: 'Decision', ph: '[Who decides and how, to confirm]' },
+];
+---
+<Base title="Find housing" description="Looking for supported housing in Birmingham? See who Sea Shore Housing can help, where our homes are, and what happens after you get in touch.">
+  <PageHead title="Find housing" kicker="For people looking for a home" lede="Check if our housing could be right for you, and what happens after you get in touch." />
+
+  <Section n="01" label="Who we help" labelledby="who-h">
+    <div class="split-photo">
+      <div>
+        <h2 id="who-h" data-split>Who we can help</h2>
+        <Copy note="Eligibility in plain English, signed off by the service lead (D-04). No promises about placement or timing." />
+        <h3 style="margin-top:2rem">Where our housing is</h3>
+        <p>We have housing in <Fact fact={site.area} />. We do not publish property addresses.</p>
+      </div>
+      <figure class="split-photo__fig">
+        <div class="frame frame--deep" data-curtain data-parallax>
+          <Picture src={bedroom2} alt="A bedroom in one of our homes, with a double bed and vertical blinds." formats={['avif', 'webp']} widths={[500, 800, 1100]} sizes="(min-width: 64rem) 34vw, 100vw" loading="lazy" decoding="async" />
+          <span class="curtain" aria-hidden="true"></span>
+        </div>
+        <figcaption class="fig"><span class="fig__n">Fig. 01</span> A bedroom in one of our homes</figcaption>
+      </figure>
+    </div>
+  </Section>
+
+  {homes.length > 0 && (
+    <Section n="02" label="Places to live" labelledby="homes-h" tone="sand">
+      <div class="sec__head">
+        <h2 id="homes-h" data-split>Places to live</h2>
+        <p>We show the area, never the address. Ask us what is available. <a href="/accommodation/">Photos and details of each home</a>.</p>
+      </div>
+      <HomeIndex homes={homes} compact />
+    </Section>
+  )}
+
+  <Section n={homes.length ? '03' : '02'} label="Costs" labelledby="costs-h">
+    <div class="sec__head">
+      <h2 id="costs-h" data-split>Costs and Housing Benefit</h2>
+      <p>Every situation is different, so we talk costs through with you. Call us on <Fact fact={site.phone} />, <Fact fact={site.hours} />, or <a href="/request-a-callback/">ask us to call you back</a>. We can explain what Housing Benefit may cover and what is available.</p>
+    </div>
+  </Section>
+
+  <Section n={homes.length ? '04' : '03'} label="What happens next" labelledby="next-h" tone="sand">
+    <div class="sec__head"><h2 id="next-h" data-split>After you contact us</h2></div>
+    <ol class="steps" data-steps>
+      <span class="steps__line" aria-hidden="true"><span class="steps__progress" data-steps-progress></span></span>
+      {steps.map((s, i) => (
+        <li class="steps__item" data-reveal>
+          <span class="steps__n">{String(i + 1).padStart(2, '0')}</span>
+          <div><h3>{s.title}</h3><p>{s.text} {s.ph && <span class="ph">{s.ph}</span>}</p></div>
+        </li>
+      ))}
+    </ol>
+  </Section>
+
+  <Section n={homes.length ? '05' : '04'} label="Questions" labelledby="faq-h">
+    <div class="index-split index-split--tight">
+      <div>
+        <h2 id="faq-h" data-split>Questions people ask</h2>
+        <div class="button-row" style="margin-top:1.5rem">
+          <a class="button" href="/request-a-callback/" data-magnetic>Request a callback <Icon name="arrow" size={20} /></a>
+        </div>
+        <p style="margin-top:1rem">Or call <Fact fact={site.phone} />, <Fact fact={site.hours} />.</p>
+      </div>
+      <div data-reveal>
+        <Faq items={[{ q: 'Who can apply?' }, { q: 'Can I see a room first?' }, { q: 'How long can I stay?' }, { q: 'Can I bring my belongings?' }]} />
+      </div>
+    </div>
+  </Section>
+</Base>

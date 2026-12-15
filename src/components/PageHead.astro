@@ -1,0 +1,15 @@
+---
+// Inner-page header in the editorial system: breadcrumb, a large serif title
+// that rises line by line, a short lede and a navy rule that draws in.
+interface Props { title: string; lede?: string; kicker?: string; /** A level between Home and this page. */ parent?: { href: string; label: string } }
+const { title, lede, kicker, parent } = Astro.props;
+---
+<header class="page-head">
+  <div class="wrap page-head__inner">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> {parent && <><a href={parent.href}>{parent.label}</a> <span aria-hidden="true">/</span> </>}<span aria-current="page">{title}</span></nav>
+    {kicker && <p class="kicker">{kicker}</p>}
+    <h1 data-split="load">{title}</h1>
+    {lede && <p class="lede" data-fade>{lede}</p>}
+    <span class="page-head__rule" data-rule aria-hidden="true"></span>
+  </div>
+</header>

@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Fact from '../components/Fact.astro';
+import Copy from '../components/Copy.astro';
+import Icon from '../components/Icon.astro';
+import PageHead from '../components/PageHead.astro';
+import { site } from '../data/site';
+---
+<Base title="Refer someone" description="For support workers and other professionals: how to refer someone to Sea Shore Housing supported accommodation in Birmingham.">
+  <PageHead title="Refer someone" lede="For support workers, probation, local authorities and other professionals." />
+
+  <section class="band">
+    <div class="wrap split split--wide-left">
+      <div>
+        <h2>Referral criteria</h2>
+        <Copy note="Who Sea Shore accepts referrals for and who makes the decision (D-04)." />
+        <h2 style="margin-top:2rem">How to refer</h2>
+        <ol class="steps-grid" style="grid-template-columns:1fr">
+          <li class="step"><span class="step-icon"><Icon name="chat" /></span><h3>Request a callback</h3><p>Choose “I’m a professional making a referral”, or phone us.</p></li>
+          <li class="step"><span class="step-icon"><Icon name="shield" /></span><h3>Share details securely</h3><p>We contact you to agree a secure way to share referral information.</p></li>
+          <li class="step"><span class="step-icon"><Icon name="check" /></span><h3>Decision</h3><p><span class="ph">[Decision and next steps to confirm]</span></p></li>
+        </ol>
+      </div>
+      <aside>
+        <div class="notice"><Icon name="alert" /><p><strong>Please do not send case details, support needs or documents through this website.</strong> We will agree a secure route with you.</p></div>
+        <div class="contact-card" style="margin-top:1.25rem">
+          <h2>Start a referral</h2>
+          <p><a class="button" href="/request-a-callback/?type=professional" style="width:100%">Request a callback</a></p>
+          <p>Or call <Fact fact={site.phone} />, <Fact fact={site.hours} />.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>

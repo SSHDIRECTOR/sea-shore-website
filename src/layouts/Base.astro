@@ -1,0 +1,133 @@
+---
+// Shared layout: one title pattern; canonical on the production host or noindex, never both.
+import '../styles/global.css';
+import Fact from '../components/Fact.astro';
+import Icon from '../components/Icon.astro';
+import Logo from '../components/Logo.astro';
+import { site, nav, footerLinks } from '../data/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  noindex?: boolean;
+  /** Minimal chrome for the standalone holding page. */
+  bare?: boolean;
+  /** Mobile quick-contact bar; off on the callback form, where it would cover fields. */
+  actions?: boolean;
+}
+const { title, description, noindex = false, bare = false, actions = true } = Astro.props;
+const siteName = site.name.value;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const path = Astro.url.pathname;
+// Preview builds show a banner; set PUBLIC_PREVIEW=0 for release builds.
+const preview = import.meta.env.PUBLIC_PREVIEW !== '0';
+const phoneHref = site.phone.placeholder ? undefined : site.phone.href;
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{`${title} | ${siteName}`}</title>
+    {description && <meta name="description" content={description} />}
+    {noindex || preview ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta name="theme-color" content="#133574" />
+    <script is:inline>
+      // Hide only elements that are about to animate; reveal everything if the
+      // motion script hasn't started within 3 s (slow network, blocked script).
+      (function () {
+        var d = document.documentElement;
+        if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+          d.classList.add('motion-pending');
+          setTimeout(function () { d.classList.remove('motion-pending'); }, 3000);        }
+        // Full-screen veil (src/scripts/veil.ts): when arriving from another page of
+        // this site, or on the first page of a visit, start covered so the veil can
+        // lift off. Failsafe: uncover after 2 s if the script never runs.
+        if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+          var veil = false;
+          try { veil = !!sessionStorage.getItem('veil') || !sessionStorage.getItem('visited'); } catch (_) {}
+          if (veil) { d.classList.add('veil-on'); setTimeout(function () { d.classList.remove('veil-on'); }, 2000); }
+        }
+      })();
+    </script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/young-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <div class="veil" aria-hidden="true"><span class="veil__mark">Sea Shore Housing</span></div>
+    <a class="skip" href="#main">Skip to main content</a>
+    {preview && (
+      <div class="preview-banner"><div class="wrap"><strong>Preview.</strong> Placeholder contact details, copy and photos. Not for publication.</div></div>
+    )}
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand brand--logo" href="/" aria-label="Sea Shore Housing, home">
+          <Logo id="header-logo" animate />
+        </a>
+        {!bare && (
+          <>
+            <nav class="nav-desktop" aria-label="Main">
+              <ul>
+                {nav.map((n) => (
+                  <li><a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a></li>
+                ))}
+              </ul>
+            </nav>
+            <a class="button header-cta" href="/request-a-callback/">Request a callback</a>
+            <details class="menu">
+              <summary><span class="bars" aria-hidden="true"></span> Menu</summary>
+              <nav class="menu-panel" aria-label="Main">
+                <ul>
+                  {nav.map((n) => (
+                    <li><a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}<Icon name="arrow" size={20} /></a></li>
+                  ))}
+                </ul>
+                <a class="button" href="/request-a-callback/" style="width:100%">Request a callback</a>
+              </nav>
+            </details>
+          </>
+        )}
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        {!bare && (
+          <div class="footer-grid">
+            <div>
+              <a class="brand" href="/"><span>{siteName}</span></a>
+              <p>Phone: <Fact fact={site.phone} /><br />Hours: <Fact fact={site.hours} /></p>
+              <p>Urgent or out of hours: <Fact fact={site.urgent} /></p>
+            </div>
+            <nav aria-label="Help with">
+              <h2>Help with</h2>
+              <ul>
+                {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+                <li><a href="/request-a-callback/">Request a callback</a></li>
+              </ul>
+            </nav>
+            <nav aria-label="About and policies">
+              <h2>About and policies</h2>
+              <ul>{footerLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+            </nav>
+          </div>
+        )}
+        <div class="footer-legal"><Fact fact={site.legalEntity} /></div>
+      </div>
+    </footer>
+    {!bare && actions && (
+      <div class="action-bar" role="region" aria-label="Quick contact">
+        {phoneHref
+          ? <a class="button button--ghost" href={phoneHref}><Icon name="phone" size={20} /> Call</a>
+          : <span class="button button--ghost" aria-disabled="true" title="Phone number to confirm"><Icon name="phone" size={20} /> Call <span class="ph" style="font-size:.75rem">[TBC]</span></span>}
+        <a class="button" href="/request-a-callback/"><Icon name="chat" size={20} /> Request a callback</a>
+      </div>
+    )}
+    <script>
+      import '../scripts/motion.ts';
+    </script>
+  </body>
+</html>
