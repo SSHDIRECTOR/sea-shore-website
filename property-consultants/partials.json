@@ -1,0 +1,7 @@
+{
+  "head": "<!doctype html>\n<html lang=\"en-GB\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<meta name=\"robots\" content=\"noindex\">\n",
+  "logo": "<svg class=\"logo\" viewBox=\"324 172 1766 584\" role=\"img\" aria-label=\"Sea Shore Property Consultants\">\n<image href=\"brand/logo-icon.webp\" x=\"324\" y=\"172\" width=\"638\" height=\"584\"/>\n<image href=\"brand/logo-sea-shore.webp\" x=\"962\" y=\"172\" width=\"1128\" height=\"584\"/>\n<text x=\"1030\" y=\"740\" font-family=\"Arial,sans-serif\" font-size=\"57\" textLength=\"1045\" lengthAdjust=\"spacing\" fill=\"#1f2937\">PROPERTY CONSULTANTS</text>\n</svg></a>",
+  "enquiry": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=eCz6zgYFwU-mG7xpJglmCyicR3ib7JJBvcTWGlSqTj1UQzFLMVhOU1BMUzlNMFRHSE9YSUNTRVNQQy4u",
+  "areas": "<section class=\"band\" id=\"areas\">\n<div class=\"motion\"><canvas aria-label=\"Interactive blue gravity tiles\"></canvas><script src=\"forma.js\"></script></div>\n<div class=\"wrap area\"><div><div class=\"label\">Where we work</div><h2>Eight areas across<br><i>Birmingham.</i></h2>\n<p>Select a neighbourhood to ask about rooms.</p></div>\n<div class=\"places\"></div></div>\n</section>",
+  "dialog": "<dialog aria-labelledby=\"title\"><form method=\"dialog\"><button aria-label=\"Close\">×</button></form><h2 id=\"title\"></h2><p id=\"message\"></p><div class=\"actions\"><a class=\"pill\" href=\"tel:+441217983198\">0121 798 3198</a><a class=\"line\" id=\"email\">Email the team</a></div></dialog>"
+}
