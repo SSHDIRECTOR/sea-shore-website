@@ -12,16 +12,13 @@ import { getProperties } from '../../lib/properties';
 const homes = await getProperties();
 ---
 <Base title="Our homes" description="Shared houses run by Sea Shore Housing across Birmingham, with real photos of the rooms. We show the area, never the address.">
-  <PageHead title="Our homes" lede="The homes we offer. We show the area, never the address, and we do not publish live room availability." />
+  <PageHead title="Our homes" lede="We show the area of each home and keep its address private. Contact us to check availability." />
 
   <Section labelledby="homes-h">
     {homes.length
       ? (
         <>
-          <div class="sec__head">
-            <h2 id="homes-h">Browse by area</h2>
-            <p>Choose an area to see the home and its features.</p>
-          </div>
+          <h2 class="visually-hidden" id="homes-h">Browse by area</h2>
           <HomeIndex homes={homes} />
         </>
       )

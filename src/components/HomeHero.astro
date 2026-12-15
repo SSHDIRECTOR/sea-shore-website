@@ -1,7 +1,7 @@
 ---
-import { Picture } from 'astro:assets';
+import Shore from './Shore.astro';
 import Icon from './Icon.astro';
-import bedroom from '../assets/rooms/bedroom.jpg';
+
 
 const routes = [
   { href: '/find-housing/', title: 'Find housing', text: 'Who we help, costs and getting started' },
@@ -9,35 +9,24 @@ const routes = [
   { href: '/residents/', title: 'I live here', text: 'Repairs, urgent help and complaints' },
 ];
 ---
-<section class="wrap welcome" aria-labelledby="hero-h">
-  <div>
-    <h1 id="hero-h">Supported housing in Birmingham</h1>
-    <nav aria-label="Choose what you need">
-      <ul>
-        {routes.map((route) => (
-          <li>
-            <a href={route.href}>
-              <strong>{route.title} <Icon name="arrow" size={18} /></strong>
-              {route.text}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
+<section class="welcome" aria-labelledby="hero-h">
+  <div class="wrap welcome__inner">
+    <div class="welcome__copy">
+      <h1 id="hero-h">A place to<br />call <em>home.</em></h1>
+      <p>Supported housing in Birmingham</p>
+      <nav aria-label="Choose what you need">
+        <ul>
+          {routes.map((route) => (
+            <li>
+              <a href={route.href}>
+                <strong>{route.title} <Icon name="arrow" size={22} /></strong>
+                {route.text}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+    <div class="welcome__art"><Shore /></div>
   </div>
-    <figure class="home-hero__photo">
-      <div class="frame">
-        <Picture
-          src={bedroom}
-          alt="A furnished bedroom with a double bed, bedside table and lamp, a white wardrobe and a light wood-effect floor."
-          formats={['avif', 'webp']}
-          widths={[480, 800, 1100, 1500]}
-          sizes="(min-width: 56rem) 48vw, 92vw"
-          loading="eager"
-          fetchpriority="high"
-          decoding="async"
-        />
-      </div>
-      <figcaption class="fig">A bedroom in one of our homes</figcaption>
-    </figure>
 </section>
