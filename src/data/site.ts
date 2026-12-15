@@ -18,10 +18,10 @@ export const site = {
 
 export const nav = [
   { href: '/find-housing/', label: 'Find housing' },
-  { href: '/accommodation/', label: 'Accommodation' },
   { href: '/refer-someone/', label: 'Refer someone' },
   { href: '/residents/', label: 'I live here' },
-  { href: '/contact/', label: 'Contact us' },
+  { href: '/accommodation/', label: 'Our homes' },
+  { href: '/contact/', label: 'Contact' },
 ];
 
 export const footerLinks = [

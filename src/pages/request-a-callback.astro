@@ -53,7 +53,7 @@ const hasErrors = summary.length > 0;
 const cls = (f: FieldName) => (errors[f] ? 'field has-error' : 'field');
 const describedBy = (f: FieldName, hint?: string) => [hint, errors[f] ? `${f}-error` : undefined].filter(Boolean).join(' ') || undefined;
 ---
-<Base title={reference ? 'Request sent' : `${hasErrors ? 'Error: ' : ''}Request a callback`} description="Ask Sea Shore Housing to call you back at a time that is safe for you." noindex actions={false}>
+<Base title={reference ? 'Request sent' : `${hasErrors ? 'Error: ' : ''}Request a callback`} description="Ask Sea Shore Housing to call you back at a time that is safe for you." noindex>
   <div class="band band--sea" style="padding-top:2rem">
   <div class="wrap narrow">
   <div class="form-card">
@@ -145,3 +145,17 @@ const describedBy = (f: FieldName, hint?: string) => [hint, errors[f] ? `${f}-er
   </div>
 </Base>
 {hasErrors && <script is:inline>document.getElementById('error-summary')?.focus();</script>}
+<script>
+  const form = document.querySelector<HTMLFormElement>('form[action="/request-a-callback/"]');
+  const send = form?.querySelector<HTMLButtonElement>('button[type=submit]');
+  if (form && send) {
+    form.addEventListener('submit', () => {
+      send.disabled = true;
+      send.textContent = 'Sending request…';
+    });
+    window.addEventListener('pageshow', () => {
+      send.disabled = false;
+      send.textContent = 'Send request';
+    });
+  }
+</script>

@@ -1,6 +1,5 @@
 ---
-// Ruled index of homes (Accommodation, Find housing). One row per property in
-// src/content/properties. Straight lines, no cards, no shadows (owner's rules).
+// Shared property links for Our homes and Find housing.
 // `compact` drops the photos for a short list.
 import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
@@ -10,29 +9,28 @@ interface Props { homes: Property[]; compact?: boolean }
 const { homes, compact = false } = Astro.props;
 const bedrooms = (n?: number) => (n ? `${n} ${n === 1 ? 'bedroom' : 'bedrooms'}` : undefined);
 ---
-<ol class:list={['prop-index', compact && 'prop-index--compact']}>
-  {homes.map((h, i) => {
+<ol data-directory={!compact || undefined} class:list={['prop-index', compact && 'prop-index--compact']}>
+  {homes.map((h) => {
     const p = h.data;
     const main = p.photos[0];
     return (
-      <li data-reveal>
+      <li>
         <a href={`/accommodation/${h.id}/`}>
-          <span class="prop-index__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           {!compact && (
             <span class="prop-index__photo">
               {main
-                ? <Picture src={main.file} alt="" formats={['avif', 'webp']} widths={[320, 640]} sizes="(min-width: 46rem) 14rem, 90vw" loading="lazy" decoding="async" />
+                ? <Picture src={main.file} alt="" formats={['avif', 'webp']} widths={[320, 640, 1100]} sizes="(min-width: 46rem) 50vw, 90vw" loading="lazy" decoding="async" />
                 : <span class="prop-index__nophoto">Photos to follow</span>}
             </span>
           )}
           <span class="prop-index__body">
             <span class="prop-index__title">
               {!p.published && <span class="prop-tag">Draft</span>}
-              {p.name}
+              {compact ? p.name : p.area.replace(/, Birmingham$/, '')}
             </span>
             {!compact && <span class="prop-index__text">{p.summary}</span>}
             <span class="prop-index__meta">
-              {[p.area, p.type, bedrooms(p.bedrooms)].filter(Boolean).map((m) => <span>{m}</span>)}
+              {[p.type, bedrooms(p.bedrooms)].filter(Boolean).map((m) => <span>{m}</span>)}
             </span>
           </span>
           <Icon name="arrow" class="prop-index__arrow" />
@@ -41,3 +39,42 @@ const bedrooms = (n?: number) => (n ? `${n} ${n === 1 ? 'bedroom' : 'bedrooms'}`
     );
   })}
 </ol>
+
+<script>
+  // Swayform Index Rail. Keep each link usable on the first touch.
+  for (const list of document.querySelectorAll<HTMLOListElement>('[data-directory]')) {
+    const links = list.querySelectorAll('a');
+    const wide = matchMedia('(min-width: 56rem)');
+    const preview = document.createElement('figure');
+    preview.className = 'area-preview';
+    preview.setAttribute('aria-hidden', 'true');
+    const directory = document.createElement('div');
+    directory.className = 'area-directory';
+    list.parentElement!.insertBefore(directory, list);
+    directory.appendChild(list);
+    directory.appendChild(preview);
+    let active: HTMLAnchorElement | undefined;
+    function select(link: HTMLAnchorElement) {
+      if (!wide.matches || active === link) return;
+      active?.classList.remove('previewing');
+      active = link;
+      link.classList.add('previewing');
+      const photo = link.querySelector('.prop-index__photo')!.cloneNode(true) as HTMLElement;
+      const image = photo.querySelector('img');
+      if (image) image.loading = 'eager';
+      const caption = document.createElement('figcaption');
+      caption.textContent = link.querySelector('.prop-index__title')!.textContent;
+      preview.replaceChildren(photo, caption);
+    }
+    for (const link of links) {
+      link.addEventListener('focus', () => select(link));
+      link.addEventListener('pointerenter', event => {
+        if (event.pointerType !== 'touch') select(link);
+      });
+    }
+    if (links.length) {
+      select(links[0]);
+      wide.addEventListener('change', () => select(links[0]));
+    }
+  }
+</script>

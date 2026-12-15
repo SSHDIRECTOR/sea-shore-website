@@ -11,35 +11,35 @@ import { getProperties } from '../../lib/properties';
 
 const homes = await getProperties();
 ---
-<Base title="Accommodation" description="Shared houses run by Sea Shore Housing across Birmingham, with real photos of the rooms. We show the area, never the address.">
-  <PageHead title="Accommodation" kicker="Our homes" lede="The homes we offer. We show the area, never the address, and we do not publish live room availability." />
+<Base title="Our homes" description="Shared houses run by Sea Shore Housing across Birmingham, with real photos of the rooms. We show the area, never the address.">
+  <PageHead title="Our homes" lede="The homes we offer. We show the area, never the address, and we do not publish live room availability." />
 
-  <Section n="01" label="Our homes" labelledby="homes-h">
+  <Section labelledby="homes-h">
     {homes.length
       ? (
         <>
           <div class="sec__head">
-            <h2 id="homes-h" data-split>Every home, with real photos</h2>
-            <p>Choose a home to see its rooms and what it has. Ask us what is available.</p>
+            <h2 id="homes-h">Browse by area</h2>
+            <p>Choose an area to see the home and its features.</p>
           </div>
           <HomeIndex homes={homes} />
         </>
       )
       : (
         <div class="sec__head">
-          <h2 id="homes-h" data-split>Details coming soon</h2>
+          <h2 id="homes-h">Details coming soon</h2>
           <p>Photos and details of our homes are on their way. Ask us what is available.</p>
         </div>
       )}
   </Section>
 
-  <Section n="02" label="Next step" labelledby="cta-h" tone="sand">
+  <Section labelledby="cta-h" tone="sand">
     <div class="prop-cta">
       <div>
-        <h2 id="cta-h" data-split>Interested in one of our homes?</h2>
+        <h2 id="cta-h">Interested in one of our homes?</h2>
         <p>Call us on <Fact fact={site.phone} />, <Fact fact={site.hours} />, or ask us to call you back. We can talk you through costs and what is available.</p>
       </div>
-      <a class="button" href="/request-a-callback/" data-magnetic>Request a callback <Icon name="arrow" size={20} /></a>
+      <a class="button" href="/request-a-callback/">Request a callback <Icon name="arrow" size={20} /></a>
     </div>
   </Section>
 </Base>

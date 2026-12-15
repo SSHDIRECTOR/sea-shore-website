@@ -17,31 +17,30 @@ const credits = (h: (typeof homes)[number]) => [...new Set(h.data.photos.map((p)
 >
   <PageHead
     title="Photo credits"
-    kicker="About our photos"
     lede="Every photo on this website is a real photo of one of our homes, taken by Sea Shore Housing. None are stock photos."
   />
 
-  <Section n="01" label="How we take them" labelledby="how-h">
+  <Section labelledby="how-h">
     <div class="sec__head">
-      <h2 id="how-h" data-split>Rooms only, nothing that identifies a home</h2>
+      <h2 id="how-h">Rooms only, nothing that identifies a home</h2>
     </div>
     <ul class="ruled-list">
-      <li data-reveal>We photograph rooms when they are empty and ready for someone to move in.</li>
-      <li data-reveal>Photos never show residents or their belongings.</li>
-      <li data-reveal>We leave out street views and views of neighbouring homes, and crop photos where a window shows them.</li>
-      <li data-reveal>We remove location data from every photo before it goes on the website, and we never publish addresses.</li>
+      <li>We photograph rooms when they are empty and ready for someone to move in.</li>
+      <li>Photos never show residents or their belongings.</li>
+      <li>We leave out street views and views of neighbouring homes, and crop photos where a window shows them.</li>
+      <li>We remove location data from every photo before it goes on the website, and we never publish addresses.</li>
     </ul>
   </Section>
 
-  <Section n="02" label="Where they appear" labelledby="where-h" tone="sand">
+  <Section labelledby="where-h" tone="sand">
     <div class="sec__head">
-      <h2 id="where-h" data-split>Where our photos appear</h2>
+      <h2 id="where-h">Where our photos appear</h2>
     </div>
     <div class="table-scroll">
       <table class="ruled-table">
         <thead><tr><th scope="col">Page</th><th scope="col">Photos</th><th scope="col">Credit</th></tr></thead>
         <tbody>
-          <tr><td>Home page and Find housing</td><td>Rooms in our homes</td><td>Sea Shore Housing, own photos</td></tr>
+          <tr><td>Home, Find housing, Support and About us</td><td>Rooms in our homes</td><td>Sea Shore Housing, own photos</td></tr>
           {homes.map((h) => (
             <tr><td><a href={`/accommodation/${h.id}/`}>{h.data.name}</a></td><td>{h.data.photos.length}</td><td>{credits(h)}</td></tr>
           ))}
