@@ -12,21 +12,31 @@
 | Find housing and Policies mark the active section | Two uses of Chapter spy |
 | Homepage Next advances the count, an enlarged photo closes and restores focus | Snap carousel and Image lightbox adaptations |
 | FAQ filtering preserves an open answer when cleared | Searchable answers adaptation |
+| Three nested SVG arches shift on route focus | Doorways depth formula port and Paper Cut visual adaptation |
+| Four example room links with a paired photo crop on desktop | Index Rail and Filmstrip Index adaptations |
+| Each room opens a full-size image with keyboard return | Essentials lightbox port using a shared native dialog |
 
-That is **five distinct patterns across six register rows**. There is no verified direct FORMA import, complete kit or scene in this build. The current coastal drawing is SSH artwork. The search and gallery code are local implementations. Native disclosures, recovery links and a similar empty state cannot establish provenance.
+That is **nine distinct patterns across eleven register rows**. There is no verified direct FORMA import, complete kit or scene in this build. The current coastal drawing is SSH artwork. The search and gallery code are local implementations. Native disclosures, recovery links and a similar empty state cannot establish provenance.
 
-The register covers 37 page and component combinations. **Yes** means the specified behaviour passed in a local copy of the successful private deployment at the recorded revision. **No** means the specified FORMA integration is absent there, even when SSH independently solves the task. Production is unverified throughout. This audit changes documentation and checks only.
+The register covers 38 page and component combinations. **Yes** means the specified behaviour passed in a local copy of the successful private deployment at the recorded revision. **No** means the specified FORMA integration is absent there, even when SSH independently solves the task. Production is unverified throughout.
 
 | Relationship | Rows | Interpretation |
 | --- | ---: | --- |
-| Adapted | 6 | The SSH source identifies the pattern and behaviour was exercised |
-| Source only | 4 | Directory and two detail gallery features need published homes. The callback has independent pending logic in source and no deployed form |
+| Port | 2 | Doorways depth calculation and lightbox event handling adapted from pinned source |
+| Adapted | 9 | The SSH source identifies the pattern and behaviour was exercised |
+| Source only | 3 | Two detail gallery features need published homes. The callback has independent pending logic in source and no deployed form |
 | Equivalent | 5 | SSH or native HTML supplies related behaviour. No FORMA reuse claimed |
-| Proposed | 16 | Planned source or design adaptation |
+| Proposed | 13 | Planned source or design adaptation |
 | Trial | 5 | Compare against the simpler alternative before adopting |
 | Hold | 1 | Optional storage controls depend on a verified need |
 
-## Which work earns the first build
+## First implementation
+
+The room directory is the empty-listing path. It shows examples independently from area coverage. Published homes will switch to the property index using the same preview script. No address, vacancy or area-to-room association is inferred. Property fixtures and physical-device testing remain open.
+
+The hero uses the T206 depth progression, with custom SVG layers instead of the upstream canvas. Paper Cut and Filmstrip Index are design adaptations. The lightbox preserves the upstream modal opening and backdrop close behaviour and uses native focus return. Three consecutive runs checked all four full-size image URLs and focus recovery. Source and route evidence are in the register.
+
+## Design rationale and remaining work
 
 Ranked by the importance of the visitor decision, distinctiveness for SSH, equivalent touch and keyboard access, and the cost of running or maintaining it. These are editorial judgements. No visitor study or performance benchmark has been run.
 
@@ -58,7 +68,7 @@ The 394 records include 240 templates across 22 groups (228 active, 12 retired),
 
 Every item was screened by metadata, interaction, role and fit. Common exclusions share a rationale. Selected source paths and renderers received closer inspection. This was not a visual playback or accessibility test of all 394 entries. Legacy downloads, generated permutations, fonts and engine internals are outside this component inventory. Catalogue decisions cover 19 selections, 5 trials, 3 native alternatives, 1 hold, 8 reserves, 346 exclusions and 12 retired items. **Selected** describes design relevance only.
 
-[SSH c67e297](https://github.com/SSHDIRECTOR/sea-shore-website/tree/c67e297a2064030a140fa9c33e93c6e3c8506ea9) and private static build 80ef612 are the baseline. Chromium exercised the local build at 390 and 1360 px with reduced motion. Mobile menu tested at 390 px only. The hosting service confirmed a successful deployment. There was no authenticated end-to-end test of the remote URL. The page plan covers 17 rendered HTML routes, one unpublished property template and shared navigation. API, sitemap and robots endpoints have no visual page.
+[SSH 3b5634f](https://github.com/SSHDIRECTOR/sea-shore-website/tree/3b5634fc9c1f091ec6f98245064bb926a9959a68) and private static build de7fd89 are the baseline. Chromium exercised the local build at 390 and 1360 px with reduced motion. Mobile menu tested at 390 px only. The hosting service confirmed a successful deployment. There was no authenticated end-to-end test of the remote URL. The page plan covers 17 rendered HTML routes, one unpublished property template and shared navigation. API, sitemap and robots endpoints have no visual page.
 
 For each change, update the register by page and key. Update the catalogue and page cross-references together. Record the upstream revision, SSH file and commit, preview build and test outcome. Mark direct reuse only with an identifiable import, or Port with a traceable source diff. Keep public status independent until the actual public deployment has a revision and route test. Retain previous evidence in Git history. Review changes to upstream slugs, retirements, pairs, kits and counts on refresh. Re-run after every deployment and update these baseline totals when they change.
 
