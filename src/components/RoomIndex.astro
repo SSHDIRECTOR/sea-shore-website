@@ -1,0 +1,71 @@
+---
+import { Picture } from 'astro:assets';
+import Icon from './Icon.astro';
+import bedroom from '../assets/rooms/bedroom-3.jpg';
+import kitchen from '../assets/rooms/kitchen.jpg';
+import lounge from '../assets/rooms/lounge-2.jpg';
+import bathroom from '../assets/rooms/bathroom.jpg';
+
+const rooms = [
+  ['Bedroom', bedroom, 'Double bed beside a skylight and a wooden wardrobe'],
+  ['Shared lounge', lounge, 'Sofas and an armchair beside doors to the garden'],
+  ['Kitchen', kitchen, 'Dark units, a wooden worktop and a freestanding cooker'],
+  ['Bathroom', bathroom, 'Bath with a screen and overhead shower'],
+] as const;
+---
+<div class="sec__head">
+  <h2 id="homes-h">A look inside</h2>
+  <p>Choose a room to enlarge the photo. These examples come from different homes. Individual listings are coming soon.</p>
+</div>
+<ol class="prop-index" data-rooms>
+  {rooms.map(([name, file, alt], i) => (
+    <li>
+      <a href={file.src}>
+        <span class="prop-index__photo">
+          <Picture src={file} widths={[440, 800, 1200]} sizes="(min-width: 56rem) 42vw, 90vw" formats={['avif', 'webp']} alt={alt} loading={i ? 'lazy' : 'eager'} />
+        </span>
+        <span class="prop-index__body"><span class="prop-index__title">{name}</span></span>
+        <Icon name="arrow" class="prop-index__arrow" />
+      </a>
+    </li>
+  ))}
+</ol>
+<dialog class="room-view" aria-labelledby="room-caption">
+  <button autofocus type="button">Close</button>
+  <figure><figcaption id="room-caption"></figcaption></figure>
+</dialog>
+<script>
+  import '../scripts/directory';
+  // Port of FORMA Essentials lightbox, d721f3b dist/essentials-plus.js.
+  // Multiple native image links share one dialog. Its caption names the room.
+  const dlg = document.querySelector<HTMLDialogElement>('.room-view');
+  if (dlg?.showModal) {
+    const close = dlg.querySelector('button')!;
+    const caption = dlg.querySelector('figcaption')!;
+    // Reuse one image so a queued close cannot remove the next selection.
+    const image = new Image();
+    caption.parentNode!.insertBefore(image, caption);
+    for (const thumb of document.querySelectorAll<HTMLAnchorElement>('[data-rooms] a')) {
+      thumb.setAttribute('aria-haspopup', 'dialog');
+      thumb.onclick = event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        thumb.focus({ preventScroll: true });
+        image.alt = thumb.querySelector('img')!.alt;
+        image.src = thumb.href;
+        caption.textContent = thumb.querySelector('.prop-index__title')!.textContent;
+        dlg.showModal();
+      };
+    }
+    close.onclick = () => dlg.close();
+    dlg.onclick = event => { if (event.target === dlg) dlg.close(); };
+  }
+</script>
+<style>
+  .room-view { border: 0; padding: 1rem; color: var(--ink); max-width: 94vw; }
+  .room-view::backdrop { background: rgb(35 42 53 / .85); }
+  .room-view button { display: block; margin: 0 0 .75rem auto; padding: .7rem 1rem; color: white; background: var(--brand-shade); border: none; font: inherit; cursor: pointer; }
+  figure { margin: 0; }
+  .room-view :global(img) { display: block; max-height: 68dvh; max-width: 100%; margin: auto; }
+  figcaption { margin-top: .5rem; font-weight: 700; }
+</style>

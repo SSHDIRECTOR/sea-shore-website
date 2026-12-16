@@ -9,6 +9,7 @@ try {
     page.setDefaultTimeout(5000)
     const go = path => page.goto('http://127.0.0.1:4813/' + path, { waitUntil: 'domcontentloaded' })
     await go('')
+    assert.equal(await page.locator('.portal').count(), 3)
     if (width === 390) {
       await page.click('.menu summary')
       await page.waitForSelector('.menu[open]')
@@ -41,6 +42,25 @@ try {
     }
     await go('accommodation/')
     assert.equal(await page.locator('[data-directory]').count(), 0)
+    const rooms = page.locator('[data-rooms] a')
+    assert.equal(await rooms.count(), 4)
+    for (const room of await rooms.all()) {
+      await room.focus()
+      if (width > 900) {
+        const title = await room.locator('.prop-index__title').textContent()
+        await page.waitForFunction(name => document.querySelector('.area-preview figcaption')?.textContent === name, title)
+        assert.equal(await page.locator('.filmstrip img').count(), 2)
+      }
+      await room.press('Enter')
+      await page.waitForSelector('.room-view[open]')
+      await page.waitForFunction(src => {
+        const img = document.querySelector(".room-view img")
+        return img?.currentSrc === src && img.complete && img.naturalWidth > 0
+      }, await room.evaluate(link => link.href))
+      await page.keyboard.press('Escape')
+      await page.waitForSelector('[data-rooms] a:focus')
+    }
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
     await go('request-a-callback/')
     assert.equal(await page.locator('form').count(), 0)
     console.log(width, 'checks passed')

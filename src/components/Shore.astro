@@ -1,5 +1,15 @@
 ---
 /* The horizon and the stair share a vanishing point inside the arch. */
+// FORMA d721f3b, dist/components.js T206 depth sequence. Three paper
+// openings share a vanishing point instead of the seven animated doors.
+const portals = [2, 1, 0].map(j => {
+  const depth = 1 - j * .119;
+  const x = 345 - 127 * depth;
+  const y = 325 - 91 * depth;
+  const r = 127 * depth;
+  return { d: `M${x} 405V${y}a${r} ${r} 0 0 1 ${2*r} 0V405`,
+    colour: ['#00abec', '#87d8fa', '#eff9fe'][j], layer: 'portal-' + j };
+});
 const glints = Array.from({ length: 72 }, (_, i) => ({
   x: 155 + (i * 79) % 342,
   y: 329 + (i * 17) % 138,
@@ -51,6 +61,7 @@ const stairs = [
   <path fill="url(#stone)" fill-rule="evenodd" d="M155 492V218A180 180 0 0 1 515 218V508L155 492ZM218 490H472V234A127 127 0 0 0 218 234Z"/>
   <path fill="#232a35" d="M218 480V234a127 127 0 0 1 254 0V480Z"/>
   <g clip-path="url(#opening)">
+    <g class="shore-view">
     <path class="shore-sky" fill="url(#sky)" d="M230 326V246a134 134 0 0 1 268 0V326Z"/>
     <path fill="#f2fbff" d="M243 275Q274 270 287 254Q299 247 315 249Q330 227 358 230Q373 232 387 244Q352 240 337 252Q327 265 294 266Z"/>
     <path fill="#f2fbff" d="M399 267Q415 260 424 246Q434 231 450 231Q460 202 491 202V268Z"/>
@@ -65,6 +76,13 @@ const stairs = [
     <path fill="#87d8fa" d="M230 404H476V456H230Z"/>
     <path fill="var(--brand-shade)" d="M215 242Q226 149 301 128Q250 157 250 242V404L215 451Z"/>
     <g fill="var(--brand-shade)"><use href="#gull" transform="translate(300 204) scale(.57)"/><use href="#gull" transform="translate(354 182) scale(.34)"/></g>
+    </g>
+    {portals.map(({d, colour, layer}) => (
+      <g class:list={['portal', layer]} fill="none">
+        <path d={d} stroke="#232a35" opacity=".24" stroke-width="21" transform="translate(5 6)" />
+        <path d={d} stroke={colour} stroke-width="19" />
+      </g>
+    ))}
   </g>
   <path fill="#232a35" d="M517 458L603 563L483 700L417 700L392 442Z"/>
   <path fill="#00abec" d="M155 492L250 404H472L489 700H82L89 572Z"/>
