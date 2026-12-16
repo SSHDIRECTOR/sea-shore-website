@@ -47,12 +47,12 @@ print(Counter(x['Kind'] for x in catalogue), Counter(x['Relationship'] for x in 
 if len(sys.argv) > 1:
     dist = Path(sys.argv[1])
     files = {('/' + str(f.relative_to(dist))).removesuffix('index.html'): f.read_text()
-             for f in dist.rglob('*.html')}
+             for f in dist.rglob('*.html') if f.relative_to(dist).parts[0] != 'forma'}
     assert set(files) == set(routes.values()) - {routes['Global'], routes['Detail']}, set(files)
     for route, html in files.items():
         if route != '/holding/':
             assert 'class="menu"' in html and 'Escape' in html, route
-        assert 'data-fx=' not in html and 'data-directory' not in html, route
+        assert 'data-fx="studio-footer"' in html and 'data-directory' not in html, route
     assert '<form' not in files[routes['Callback']]
     assert 'data-gallery' in files['/'] and 'Enlarge photo' in files['/']
     assert 'data-answers' in files['/faqs/']

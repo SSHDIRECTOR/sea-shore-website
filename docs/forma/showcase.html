@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sea Shore Housing × FORMA</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0; color:#10101a; font:17px/1.5 Arial,sans-serif }
+header,main { padding:3rem max(6vw,(100% - 76rem)/2) }
+header { background:linear-gradient(90deg,#191858 10%,#191858ee 45%,transparent),url(tide.webp) center/cover; color:white }
+h1,h2 { line-height:1.05; letter-spacing:-.04em; margin:.8em 0 .45em }
+h1 { font-size:clamp(3rem,7vw,6rem); margin-top:.45em }
+h2 { font-size:2.4rem }
+p { max-width:55ch }
+a { color:#24217d; text-underline-offset:.2em }
+header a,em { color:#5de6ff; font-style:normal }
+nav,form,article div { display:flex; flex-wrap:wrap; gap:1rem; align-items:center }
+form { margin-top:2rem; align-items:end }
+label { font-weight:bold; max-width:100% }
+input,select,button { display:block; margin-top:.3rem; font:inherit; font-weight:normal; padding:.75rem; border-radius:.6rem; max-width:100%; border:1px solid #484c65; background:white; color:#191858 }
+button { background:#191858; color:white; cursor:pointer }
+#results { display:grid; gap:2.8rem 2rem; grid-template-columns:repeat(auto-fill,minmax(min(19rem,100%),1fr)); align-items:start }
+article { overflow-wrap:anywhere }
+article img { display:block; width:100%; aspect-ratio:1.6; object-fit:cover; margin-bottom:1rem; border-radius:.75rem }
+h3 { margin:.25rem 0; font-size:1.55rem; line-height:1.2; letter-spacing:-.03em }
+small { color:#494f69 }
+#count { margin:1.75rem 0; font-weight:bold }
+:focus-visible { outline:3px solid #008ec0; outline-offset:4px }
+@media(max-width:650px){header { background-color:#191858; background-blend-mode:normal,soft-light } }
+</style>
+<header>
+<a href="/">← Sea Shore Housing</a>
+<h1>Sea Shore<br>× <em>FORMA</em></h1>
+<p>In Composer, open the Sea Shore project to edit Tidal Field and Light Caustics. The scene includes separate desktop and phone layouts.</p>
+<nav><a download href="sea-shore.json">Download scene</a><a href="https://forma-motion-lab-ka57.mawaiss564.chatgpt.site/composer.html">Open Composer</a><a href="register.csv" download>Implementation register</a></nav>
+</header>
+<main>
+<h2>Explore the library</h2>
+<nav id="tools"></nav>
+<form>
+<label>Search<input type="search" id="query" placeholder="Try wave or navigation"></label>
+<label>Collection<select id="kind"><option value="">All collections</option></select></label>
+<label>Group<select id="group"></select></label>
+<label>Usage<select id="usage"><option value="used">In the SSH preview</option><option value="">Entire library</option><option value="other">Other resources</option></select></label>
+<button type="button" id="reset">Show all</button>
+</form>
+<p id="count" role="status"></p>
+<section id="results" aria-label="Matching resources"></section>
+</main>
+<script type="application/json" id="data">CATALOGUE_JSON</script>
+<script>
+const catalogue = JSON.parse(document.querySelector('#data').textContent)
+const get = id => document.getElementById(id)
+const base = 'https://forma-motion-lab-ka57.mawaiss564.chatgpt.site/'
+const link = (label, href) => Object.assign(document.createElement('a'), {href, textContent:label})
+for(const tool of ['Library','Essentials','Builder','Gallery','Brands']) {
+  get('tools').append(link(tool,base+tool.toLowerCase()+'.html'))
+}
+function options(id,field,items) {
+  const labels = new Set(items.map(item=>item[field]))
+  for (const label of [...labels].sort()) get(id).add(new Option(label,label))
+}
+options('kind','Kind',catalogue)
+function setGroups() {
+  get('group').replaceChildren(new Option('All groups',''))
+  options('group','Group',catalogue.filter(x=>!get('kind').value || x.Kind===get('kind').value))
+}
+function add(parent,tag,text) {
+  const node = document.createElement(tag)
+  node.textContent = text
+  parent.append(node)
+  return node
+}
+function show() {
+  const group = get('group').value
+  const kind = get('kind').value
+  const usage = get('usage').value
+  const words = get('query').value.trim().toLowerCase().split(/\s+/)
+  const matches = catalogue.filter(x=>{
+    if ((kind && x.Kind!==kind) || (group && x.Group!==group)) return false
+    if (usage && (usage==='used')!==Boolean(x.placements.length)) return false
+    const search = [x.Name,x.Slug,x.Group,x['Interaction or purpose'],x['SSH pages']].join(' ').toLowerCase()
+    return words.every(word=>search.includes(word))
+  })
+  get('count').textContent = matches.length+' of '+catalogue.length+' resources'
+  get('results').replaceChildren()
+  for(const x of matches) {
+    const card = add(get('results'),'article','')
+    const retired = x['Tier or state']==='Retired'
+    if(x.Kind==='Template' && !retired) {
+      card.append(Object.assign(new Image(), {loading:'lazy', alt:'', src:'thumbs/'+x.Key.slice(1)+'.webp'}))
+    }
+    add(card,'small',x.Kind+' · '+x.Group+(retired?' · Retired':''))
+    add(card,'h3',x.Name)
+    if(!x.placements.length) add(card,'p',x['Interaction or purpose'])
+    for(const place of x.placements) {
+      const p = add(card,'p','')
+      p.append(link(place.Page==='Global'?'Sitewide':place.Page,place.Route==='Shared shell'?'/':place.Route),' · '+place.Relationship+' — '+place['Observed evidence'])
+    }
+    const actions = add(card,'div','')
+    actions.append(link('Source',x.Source))
+    if(!retired && ['Essential','Template'].includes(x.Kind)) {
+      actions.append(link('Open in FORMA',base+(x.Kind==='Template'?'library':'essentials')+'.html#'+x.Slug))
+    }
+  }
+}
+get('kind').oninput=setGroups
+document.querySelector('form').oninput=show
+document.querySelector('form').onsubmit=e=>e.preventDefault()
+get('reset').onclick=()=>{
+  get('kind').value=get('query').value=get('usage').value=''
+  setGroups()
+  show()
+}
+setGroups()
+show()
+</script>
+</html>
