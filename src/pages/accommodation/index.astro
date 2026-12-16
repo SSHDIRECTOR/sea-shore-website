@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import Section from '../../components/Section.astro';
 import RoomIndex from '../../components/RoomIndex.astro';
+import AreaMap from '../../components/AreaMap.astro';
 import HomeIndex from '../../components/HomeIndex.astro';
 import Icon from '../../components/Icon.astro';
 import Fact from '../../components/Fact.astro';
@@ -29,10 +30,7 @@ const homes = await getProperties();
   </Section>
 
   <Section labelledby="areas-h">
-    <div class="index-split">
-      <h2 id="areas-h">Where we have homes</h2>
-      <p>We have homes in <Fact fact={site.area} />. <a href="/find-housing/#costs-h">Check costs and Housing Benefit</a>.</p>
-    </div>
+    <AreaMap />
   </Section>
 
   <Section labelledby="cta-h" tone="sand">

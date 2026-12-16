@@ -28,7 +28,17 @@ const preview = import.meta.env.PUBLIC_PREVIEW !== '0';
     <title>{`${title} | ${siteName}`}</title>
     {description && <meta name="description" content={description} />}
     {noindex || preview ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
-    <meta name="theme-color" content="#191858" />
+    <meta name="theme-color" content="#00abec" />
+    {path.startsWith('/accommodation/') && (
+      <style is:inline>
+        /* FORMA Smooth view change, native MPA opt-in on both ends only. */
+        @media (prefers-reduced-motion: no-preference) {
+          @view-transition { navigation: auto; }
+          ::view-transition-group(*) { animation-duration: var(--settle); animation-timing-function: var(--ease); }
+          ::view-transition-group(root) { animation-duration: 140ms; }
+        }
+      </style>
+    )}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body id="top">

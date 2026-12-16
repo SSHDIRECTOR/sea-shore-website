@@ -1,14 +1,9 @@
 ---
 import Icon from './Icon.astro';
 
-const routes = [
-  { href: '/find-housing/', title: 'Find housing', text: 'Who we help, costs and how to apply', icon: 'home' },
-  { href: '/refer-someone/', title: 'Refer someone', text: 'Guidance for professionals', icon: 'people' },
-  { href: '/residents/', title: 'I live here', text: 'Repairs, urgent help and complaints', icon: 'key' },
-] as const;
 ---
 <section class="tide" aria-labelledby="hero-h">
-  <div id="seascape" inert aria-hidden="true"></div>
+  <div class="ocean" inert aria-hidden="true"><div id="seascape"></div></div>
   <div class="wrap tide-copy">
     <h1 id="hero-h">A place to<br />call <em>home.</em></h1>
     <p>Supported housing in Birmingham</p>
@@ -16,15 +11,6 @@ const routes = [
   </div>
   <button type="button" class="motion" hidden>Pause motion</button>
 </section>
-<nav class="wrap choices" aria-label="Choose what you need">
-  {routes.map(route => (
-    <a href={route.href}>
-      <Icon name={route.icon} size={32} />
-      <strong>{route.title} <Icon name="arrow" /></strong>
-      <span>{route.text}</span>
-    </a>
-  ))}
-</nav>
 <script is:inline type="module">
   const host = document.querySelector('#seascape');
   const control = document.querySelector('.motion');

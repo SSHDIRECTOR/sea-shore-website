@@ -19,10 +19,10 @@ colors:
 typography:
   display:
     fontFamily: "Arial, Helvetica, Liberation Sans, Arimo, sans-serif"
-    fontSize: "clamp(4.3rem, 7vw, 6rem)"
+    fontSize: "clamp(4.3rem, 8.2vw, 8rem)"
     fontWeight: 700
-    lineHeight: 1.06
-    letterSpacing: "-0.015em"
+    lineHeight: 0.99
+    letterSpacing: "-0.045em"
   heading:
     fontFamily: "Arial, Helvetica, Liberation Sans, Arimo, sans-serif"
     fontSize: "clamp(1.95rem, 3.45vw, 3.5rem)"
@@ -38,10 +38,7 @@ typography:
     fontSize: "1rem"
     fontWeight: 700
 rounded:
-  sm: ".6rem"
-  md: ".9rem"
-  lg: "1.4rem"
-  pill: "2rem"
+  square: "0px"
 spacing:
   section: "clamp(3.25rem, 6.2vw, 6rem)"
   gutter: "max(6vw, (100vw - 80rem) / 2)"
@@ -49,23 +46,24 @@ components:
   button-primary:
     backgroundColor: "{colors.navy}"
     textColor: "#ffffff"
-    rounded: "{rounded.pill}"
+    rounded: "{rounded.square}"
     padding: "12.8px 22.4px"
     height: "48px"
   button-primary-hover:
-    backgroundColor: "{colors.navy-deep}"
+    backgroundColor: "{colors.cyan}"
+    textColor: "{colors.ink}"
   button-light:
     backgroundColor: "#ffffff"
     textColor: "{colors.navy}"
-    rounded: "{rounded.pill}"
+    rounded: "{rounded.square}"
   chip:
     backgroundColor: "{colors.sea}"
     textColor: "{colors.navy}"
-    rounded: "{rounded.pill}"
+    rounded: "{rounded.square}"
   input:
     backgroundColor: "#ffffff"
     textColor: "{colors.ink}"
-    rounded: "{rounded.sm}"
+    rounded: "{rounded.square}"
     height: "50px"
 ---
 
@@ -75,11 +73,11 @@ Use the original Sea Shore artwork with its HOUSING lettering. Set page text in 
 
 ## Composition
 
-The Composer scene combines Tidal Field with Light Caustics on indigo. Preserve the left reading area on desktop and place the wave below the heading on phones. Use the exported stills for secondary pages and reduced motion. Keep the live scene decorative and provide an HTML pause button. The gallery and directory use real SSH photographs. Show one complete selection at a time in the directory. Draft homes are excluded from the private static build.
+The Composer scene combines Tidal Field with Light Caustics over cyan. A low-opacity, fixed image of refracted light sits behind the page. Use square corners for photographs, controls and content. Stack the three task routes beside one photograph on wide screens. Preserve the left reading area on desktop and place the wave below the heading on phones. Use the exported stills for secondary pages and reduced motion. Keep the live scene decorative and provide an HTML pause button. The gallery and directory use real SSH photographs. Show one complete selection at a time in the directory. Draft homes are excluded from the private static build.
 
 ## Reading and action
 
-Lead with the visitor’s task. Group content through spacing, type and pale blue fields. Use dark ink for text and cyan for emphasis on indigo. Keep the original wordmark intact. Give every control a visible keyboard focus indicator. Use Calm timings for short feedback and scene entry. Keep navigation available without scripting.
+Lead with the visitor’s task. Group content through spacing, type and pale blue fields. Use dark ink for text, indigo for emphasis and cyan for fields and selections. Distance bars always include readable labels. Keep the original wordmark intact. Give every control a visible keyboard focus indicator. Use Calm timings for short feedback and scene entry. Keep navigation available without scripting. Only animate photos on request. Reduced motion opens a single still immediately.
 
 ## Service information
 
