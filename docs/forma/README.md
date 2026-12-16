@@ -4,18 +4,38 @@
 
 ## From Composer to a housing website
 
-Open sea-shore.json in FORMA Composer to inspect the desktop and phone layers. The scene starts from Undercurrent. Tidal Field supplies the cyan mesh and Light Caustics adds a screened shader at 16% opacity. A calm indigo field gives the heading room on the left. The phone layout places the wave below the heading. The live player has a pause control. Reduced motion, data saving where supported and script-free visits use stills.
+Open sea-shore.json in FORMA Composer to inspect the desktop and phone layers. The scene starts from Undercurrent. Tidal Field supplies the cyan mesh and Light Caustics adds a screened shader at 16% opacity. A cyan field gives the ink and indigo heading room on the left. The phone layout places the wave below the heading. The live player has a pause control. Reduced motion, data saving where supported and script-free visits use stills.
 
 The text and task links live in Astro. The mobile menu, room gallery, document links and native disclosures all retain a usable HTML path. The room directory presents a single selected photo. The second crop from the earlier Filmstrip Index trial looked like a duplicate. The old Doorways and Paper Cut effects are documented in the register as replaced.
 
 ## Where the library runs
 
-The register records 23 verified placements of 19 resources in the private build. These include 10 direct uses of FORMA exports or settings, 2 code ports and 11 design or interaction adaptations. Multiple placements can use one resource. “Direct” includes an exported Composer project, layers within it, timing data and Essentials installers. “Adapted” describes local work based on the pattern. “Replaced” preserves earlier work for comparison. “Source only” includes the property detail gallery and manual submit state. Published properties and callback persistence require separate verification.
+The register records 29 verified placements of 22 resources in the private build. These include 11 direct uses of FORMA exports or settings, 2 code ports and 16 design or interaction adaptations. Multiple placements can use one resource. “Direct” includes an exported Composer project, layers within it, timing data and Essentials installers. “Adapted” describes local work based on the pattern. “Replaced” preserves earlier work for comparison. “Source only” includes the property detail gallery and manual submit state. Published properties and callback persistence require separate verification.
 
 - The home scene comes from scripts/compose-ssh.cjs, public/forma/sea-shore.mjs and the two WebP stills. The Calm profile supplies CSS timing and layer settings.
-- The exported Essentials bundle contains the original Studio Footer, Smooth Accordion, Common Ground, Workshop Features and Submit States installers. The last runs on the server form with manual state control. Its sample submission timer stays disabled.
+- The exported Essentials bundle contains the original Studio Footer, Smooth Accordion, Common Ground, Workshop Features, Bar chart reveal and Submit States installers. The last runs on the server form with manual state control. Its sample submission timer stays disabled.
 - The policy index uses Common Ground with direct PDF downloads. The adjacent summary can open independently. Support and professional referrals use Workshop Features disclosures. The footer returns focus to the page heading.
 - The customer handbook, referral and allocation policy and data protection policy in public/documents supply preview wording. Contact numbers and email from handbook page 12 remain provisional. Verify service copy, contacts, opening hours, legal details, privacy and accessibility notices with the service owner before release.
+
+## Water, photographs and distance
+
+The cyan field carries the FORMA scene on the home page. A single 1920 × 1280 water image stays fixed behind the site at 11.5% opacity. It is an original rendering of light refracted by a rippling surface. Regenerate it with `python scripts/art/water.py` using NumPy, SciPy and Pillow. All room photography comes from the housing team. The large image and stacked navigation borrow the emphasis on one architectural photograph at a time from [McAlpine](https://www.commarts.com/webpicks/mcalpine-house) and [Kala](https://kawaki.co.in/case-studies/kala-design).
+
+### How the photos open
+
+[Tile Fall](https://github.com/SullysStudios/FORMA-Web-assets/blob/d721f3b176605025da344f9d8bdbf5040610ed8f/dist/components.js#L3022) supplies the normalised distance from the pointer. [Strip Cascade](https://github.com/SullysStudios/FORMA-Web-assets/blob/d721f3b176605025da344f9d8bdbf5040610ed8f/dist/components.js#L3055) informs the column offsets. Both placements are adaptations. The original canvas scene switches stay in FORMA. In SSH, [FLIP](https://css-tricks.com/animating-layouts-with-the-flip-technique/) and [Codrops’ expanding grid](https://tympanus.net/codrops/2017/11/08/expanding-grid-item-animation/) informed the move from thumbnail bounds to a full image. Nine or fifteen temporary pieces share one source and resolve into a single photograph. The browser opens a native dialog immediately. Escape, arrow keys, previous and next work during the transition. Reduced motion skips the pieces. Without JavaScript, links open the image.
+
+The listing and cover also opt in to native cross-document transitions with a matching photo name on property routes. This is a source-only adaptation of Smooth view change. It is separate from the gallery effect. Unpublished listings are excluded from the owner build.
+
+### Choosing a FORMA data visual
+
+The task is to compare how far eight areas are from the same point. A counter would hide the other seven distances. A ring would imply a share of a whole. Neither a trend chart nor occupancy statistics have supporting data here. Horizontal bars share a zero baseline, use a single scale up to the furthest point and sort nearest first. The original FORMA Bar chart reveal installer animates them on entry. SSH supplies the markup, values, CSS and linked map. Following [Datawrapper’s accessibility guidance](https://www.datawrapper.de/docs/how-we-make-sure-our-charts-maps-and-tables-are-accessible) and [locator map patterns](https://www.datawrapper.de/docs/how-to-create-tooltips-in-locator-maps), every distance stays visible in text. Touch, focus or pointer selection also updates the large reading and the map. The script-free list still includes all eight values.
+
+The owner-confirmed service list in `src/data/areas.ts` also supplies Find housing. No resident or property coordinates are used. The outlined district includes places outside SSH coverage. Only the dots represent service areas. The north-up sketch is illustrative and gives no indication of availability, journey time or walking routes.
+
+- [ONS December 2024 Birmingham boundary](https://github.com/open-innovations/uk-wards-2024/blob/b06d3de2c56436bcee64d1474a34d9dbea2a9b38/LAD_DEC_24_UK_BSC.geojson) via Open Innovations. Extract feature E08000025 and transform longitude and latitude to EPSG:27700 with pyproj, always_xy=True. The SVG uses x = (E − 398000) / 60 and y = (302000 − N) / 60.
+- [OS Open Names via Alasdair Rae](https://github.com/alasdairrae/gb-places/tree/2a9c89418dc26c9686a9ee7bfffcde40a0cf313a/csv-zip) supplies populated-place grid references, rounded to metres. Select the Birmingham entries, including Hodgehill for Hodge Hill. [Victoria Square](https://www.wikidata.org/wiki/Q5765413) at approximately 52.47961° N, 1.903° W gives E406685 N286858. Divide straight-line grid distance by 1,609.344 and display one decimal mile.
+- Contains Ordnance Survey data © Crown copyright and database right 2017, 2024. Contains Royal Mail data © Royal Mail copyright and database right 2017. Contains National Statistics data © Crown copyright and database right 2017, 2024. [Open Government Licence v3](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). No third-party map scripts or geolocation requests.
 
 ## Reproduce and verify
 
@@ -42,6 +62,6 @@ The inventory covers 240 templates across 22 groups including 12 retired, 124 wo
 
 ## Evidence and maintenance
 
-The register identifies SSH source 57c580d and private build 3a04298. The subsequent owner-only packaging commit adds the case study to those same SSH pages. Preview evidence combines source inspection with local Chromium checks of the deployed artefact. Tests cover the 17 SSH HTML pages, width checks at 320, 390, 768 and 1360 pixels, mobile and desktop task flows, keyboard interaction, rendered photos, reduced motion and scene playback. Public deployment remains unverified.
+The register identifies SSH source ee646fb and private build 2e18bb2. The subsequent owner-only packaging commit adds the case study to those same SSH pages. Preview evidence combines source inspection with local Chromium checks of the deployed artefact. Tests cover the 17 SSH HTML pages, width checks at 320, 390, 768 and 1360 pixels, mobile and desktop task flows, keyboard interaction, rendered photos, reduced motion and scene playback. Public deployment remains unverified.
 
 When a placement changes, update its route, source revision, build, relationship, observed behaviour and next check. Keep catalogue and page references aligned. Re-run the checks against a matching build and record public deployment independently. Reconcile upstream registry changes before updating the pinned version.

@@ -32,7 +32,7 @@ try {
     await page.fill('[data-answers] input', '')
     assert.equal(await page.locator('[data-answers] details[open]').count(), 1)
 
-    for (const path of ['policies/', 'find-housing/']) {
+    for (const path of ['policies/', 'find-housing/', 'residents/']) {
       await go(path)
       const link = page.locator('.topic-links a').nth(1)
       await link.click()
@@ -79,4 +79,75 @@ try {
   }
 } finally {
   await browser.close()
+}
+
+const atlasBrowser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
+try {
+  for (const width of [320, 1360]) {
+    const page = await atlasBrowser.newPage({ viewport: { width, height: 820 }, hasTouch: width === 320 })
+    page.setDefaultTimeout(6000)
+    await page.goto('http://127.0.0.1:4813/')
+    const gallery = page.locator('[data-gallery]')
+    await gallery.scrollIntoViewIfNeeded()
+    await gallery.locator('img').first().evaluate(img => img.decode())
+    await gallery.locator('.enlarge').first().click()
+    await page.waitForSelector('.room-view .slice')
+    await page.keyboard.press('ArrowRight')
+    assert.equal(await page.locator('.slice').count(), 0)
+    await page.keyboard.press('Escape')
+    await page.waitForSelector('.enlarge:focus')
+    await page.goto('http://127.0.0.1:4813/accommodation/')
+    const rows = page.locator('[data-atlas] li button')
+    const pins = page.locator('[data-place]')
+    assert.equal(await rows.count(), 8)
+    assert.equal(await pins.count(), 8)
+    assert(await page.locator('[data-instructions]').isVisible())
+    const labels = await rows.locator('.value > span').allTextContents()
+    const miles = (await rows.locator('b').allTextContents()).map(parseFloat)
+    assert.deepEqual(miles, miles.slice().sort((a,b) => a-b))
+    for (let i = 0; i < 8; i++) {
+      const row = rows.nth(i)
+      if (width === 320) await row.tap()
+      else await row.hover()
+      assert.equal(await pins.nth(i).getAttribute('class'), 'selected')
+      assert.equal(await page.locator('.plot output span').innerText(), labels[i])
+      assert.equal(await page.locator('.plot output strong').innerText(), miles[i].toFixed(1))
+    }
+    await rows.first().focus()
+    assert.equal(await rows.first().getAttribute('aria-pressed'), 'true')
+    await page.waitForSelector('.fx-bars.is-in')
+    await page.waitForTimeout(420)
+    assert.equal(await rows.first().evaluate(row => getComputedStyle(row.parentElement, '::before').opacity), '1')
+    for (let i = 0; i < 8; i++) {
+      if (width === 320) await pins.nth(i).tap()
+      else await pins.nth(i).hover()
+      assert.equal(await rows.nth(i).getAttribute('aria-pressed'), 'true')
+    }
+    const trigger = page.locator(width === 320 ? '[data-rooms] a' : '.area-preview img').first()
+    await trigger.scrollIntoViewIfNeeded()
+    await trigger.locator('xpath=self::img | .//img').first().evaluate(img => img.decode())
+    await trigger.click()
+    await page.waitForSelector('.room-view .slice')
+    await page.waitForSelector('.room-view .slice', { state: 'detached' })
+    assert.match(await page.innerText('.room-view figcaption'), /Bedroom/)
+    await page.keyboard.press('ArrowRight')
+    assert.match(await page.innerText('.room-view figcaption'), /Shared lounge/)
+    await page.click('[data-back]')
+    await page.click('[data-close]')
+    await page.waitForSelector('[data-rooms] a:focus')
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await trigger.click()
+    assert.equal(await page.locator('.slice').count(), 0)
+    await page.keyboard.press('Escape')
+    await page.close()
+    console.log(width, 'atlas and photo checks passed')
+  }
+  const plain = await atlasBrowser.newPage({ javaScriptEnabled: false })
+  await plain.goto('http://127.0.0.1:4813/accommodation/')
+  assert.equal(await plain.locator('.fx-bars b:visible').count(), 8)
+  assert.equal(await plain.locator(".fx-bars button, .plot .selected, .plot output:visible, [data-instructions]:visible").count(), 0)
+  assert.equal(await plain.locator('[data-rooms] a[href]').count(), 4)
+  await plain.close()
+} finally {
+  await atlasBrowser.close()
 }

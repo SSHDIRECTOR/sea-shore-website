@@ -56,6 +56,10 @@ if len(sys.argv) > 1:
     assert '<form' not in files[routes['Callback']]
     assert 'data-gallery' in files['/'] and 'Enlarge photo' in files['/']
     assert 'data-answers' in files['/faqs/']
+    homes = files['/accommodation/']
+    assert 'data-fx="bar-reveal"' in homes and homes.count('data-place="') == 8
+    assert 'id="areas-h"' in homes and '/accommodation/#areas-h' in files['/find-housing/']
+    assert (dist / 'forma' / 'water.webp').is_file()
     for page in ['Find', 'Policies']:
         assert 'topic-links' in files[routes[page]] and 'aria-current' in files[routes[page]]
     print(len(files), 'preview pages checked')

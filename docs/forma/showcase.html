@@ -6,28 +6,35 @@
 <title>Sea Shore Housing × FORMA</title>
 <style>
 * { box-sizing:border-box }
+body::before { content:'';position:fixed; inset:0; background:url(water.webp) center/cover; opacity:.10; z-index:-1 }
 body { margin:0; color:#10101a; font:17px/1.5 Arial,sans-serif }
 header,main { padding:3rem max(6vw,(100% - 76rem)/2) }
-header { background:linear-gradient(90deg,#191858 10%,#191858ee 45%,transparent),url(tide.webp) center/cover; color:white }
+header { background:linear-gradient(100deg,#ebfbff 5%,#8ceaff 49%,#00abec 78%,#006896),url(tide.webp) center/cover; background-blend-mode:screen }
 h1,h2 { line-height:1.05; letter-spacing:-.04em; margin:.8em 0 .45em }
 h1 { font-size:clamp(3rem,7vw,6rem); margin-top:.45em }
 h2 { font-size:2.4rem }
 p { max-width:55ch }
 a { color:#24217d; text-underline-offset:.2em }
-header a,em { color:#5de6ff; font-style:normal }
+header a,em { color:#191858; font-style:normal }
 nav,form,article div { display:flex; flex-wrap:wrap; gap:1rem; align-items:center }
 form { margin-top:2rem; align-items:end }
 label { font-weight:bold; max-width:100% }
-input,select,button { display:block; margin-top:.3rem; font:inherit; font-weight:normal; padding:.75rem; border-radius:.6rem; max-width:100%; border:1px solid #484c65; background:white; color:#191858 }
+input,select,button { display:block; margin-top:.3rem; font:inherit; font-weight:normal; padding:.75rem;  max-width:100%; border:1px solid #484c65; background:white; color:#191858 }
 button { background:#191858; color:white; cursor:pointer }
-#results { display:grid; gap:2.8rem 2rem; grid-template-columns:repeat(auto-fill,minmax(min(19rem,100%),1fr)); align-items:start }
-article { overflow-wrap:anywhere }
-article img { display:block; width:100%; aspect-ratio:1.6; object-fit:cover; margin-bottom:1rem; border-radius:.75rem }
+#results { display:grid; gap:2.8rem 2rem; grid-template-columns:1fr; align-items:start }
+article { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.8fr); gap:.5rem 8vw; overflow-wrap:anywhere }
+article > :is(img,small,h3) { grid-column:1 }
+article small { grid-row:1 }
+article h3 { grid-row:2 }
+article > :is(div,p) { grid-column:2 }
+article p { margin:0 }
+article img { grid-row:3 / span 3 }
+article img { display:block; width:100%; aspect-ratio:1.6; object-fit:cover; margin-bottom:1rem;  }
 h3 { margin:.25rem 0; font-size:1.55rem; line-height:1.2; letter-spacing:-.03em }
 small { color:#494f69 }
 #count { margin:1.75rem 0; font-weight:bold }
 :focus-visible { outline:3px solid #008ec0; outline-offset:4px }
-@media(max-width:650px){header { background-color:#191858; background-blend-mode:normal,soft-light } }
+@media(max-width:650px){article { display:block } article p { margin-bottom:1rem } }
 </style>
 <header>
 <a href="/">← Sea Shore Housing</a>
@@ -37,6 +44,7 @@ small { color:#494f69 }
 </header>
 <main>
 <h2>Explore the library</h2>
+<p>Open a bedroom on <a href="/accommodation/">Our homes</a> to see the tiled photo transition. Then <a href="/accommodation/#areas-h">choose an area</a> to compare distances on the map.</p>
 <nav id="tools"></nav>
 <form>
 <label>Search<input type="search" id="query" placeholder="Try wave or navigation"></label>
