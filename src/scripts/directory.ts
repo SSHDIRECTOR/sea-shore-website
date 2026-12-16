@@ -21,11 +21,7 @@ for (const list of document.querySelectorAll<HTMLOListElement>('[data-directory]
     if (image) image.loading = 'eager';
     const caption = document.createElement('figcaption');
     caption.textContent = link.querySelector('.prop-index__title')!.textContent;
-    const frame = document.createElement('div');
-    frame.className = 'filmstrip';
-    frame.appendChild(photo);
-    if (image) frame.appendChild(photo.cloneNode(true));
-    preview.replaceChildren(frame, caption);
+    preview.replaceChildren(photo, caption);
   }
   for (const link of links) {
     link.addEventListener('focus', () => select(link));

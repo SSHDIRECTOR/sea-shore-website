@@ -1,7 +1,7 @@
 ---
 // Secondary pages: structure only until the editor supplies approved copy.
 import Base from '../layouts/Base.astro';
-import Copy from '../components/Copy.astro';
+
 import { Picture } from 'astro:assets';
 import kitchen from '../assets/rooms/kitchen.jpg';
 import lounge from '../assets/rooms/lounge-2.jpg';
@@ -18,7 +18,7 @@ export function getStaticPaths() {
   ];
   return pages.map((p) => ({ params: { slug: p.slug }, props: p }));
 }
-const { title, description, note, slug } = Astro.props;
+const { title, description, slug } = Astro.props;
 const photo = slug === 'about' ? lounge : slug === 'support' ? kitchen : undefined;
 const questions = [
   { q: 'How do I find housing?', href: '/find-housing/', link: 'Check who we help and what it costs' },
@@ -34,8 +34,10 @@ const questions = [
     <div class:list={['wrap', photo && 'split']}>
       <div class="reading">
         {slug === 'faqs' && (
-          <div class="faq" data-answers>
+          <div class="faq" data-answers data-fx="accordion">
             <label hidden>Search questions <input type="search" /></label>
+            <button class="clear-search" type="button" hidden>Clear search</button>
+            <output class="visually-hidden" />
             <p hidden role="status">No matching questions. Try another word or <a href="/contact/">contact us</a>.</p>
             {questions.map(item => (
               <details>
@@ -45,7 +47,38 @@ const questions = [
             ))}
           </div>
         )}
-        <Copy note={note} />
+        {slug === 'support' && (
+          <div class="tour" data-fx="feature-tour">
+            <h2>Day-to-day support</h2>
+            <p>Your support worker can help you plan for living more independently. What you work on together depends on your circumstances.</p>
+            <details><summary>Managing money</summary><p>Talk through rent, bills and food costs, or bring a benefits letter you need help understanding.</p></details>
+            <details><summary>Looking after a home</summary><p>Ask about practical skills such as shopping, cooking and keeping your home clean.</p></details>
+            <details><summary>Moving on</summary><p>Discuss where you would like to live next, what is available and what you need for housing applications.</p></details>
+            <output class="visually-hidden"></output>
+            <p><a href="/documents/customer-handbook.pdf">Read the customer handbook (PDF)</a></p>
+          </div>
+        )}
+        {slug === 'about' && (
+          <div class="story">
+            <h2>Supported living in Birmingham</h2>
+            <p>Sea Shore Housing provides shared accommodation and support for adults in Birmingham. Our team helps residents plan for greater independence.</p>
+            <p>Our <a href="/policies/">policies and procedures</a> explain how we assess referrals, keep residents safe and handle complaints.</p>
+          </div>
+        )}
+        {slug === 'privacy' && <p><a href="/documents/data-protection-policy.pdf">Read our data protection policy (PDF)</a></p>}
+        {slug === 'accessibility' && <p>Use the keyboard to move through links and controls. The site follows your device’s reduced motion setting. <a href="/policies/#formats-h">Request documents in another format</a>.</p>}
+        {slug === 'privacy' && <section>
+          <h2>Using your information</h2>
+          <p>Sea Shore Housing collects the information needed for a specific purpose and keeps it only as long as necessary. You can ask how we use your information or request a copy.</p>
+          <p class="ph-block">The full website privacy notice and callback retention periods are awaiting approval.</p>
+        </section>}
+        {slug === 'accessibility' && <p class="ph-block">The full accessibility statement and testing results are awaiting review.</p>}
+        {slug === 'cookies' && <section>
+          <h2>Website preferences</h2>
+          <p>The motion control works on this page visit. We use your device’s motion preference each time you visit. The room gallery and question search work in your browser.</p>
+          <p class="ph-block">The final cookie and storage review is pending.</p>
+          <p><a href="/privacy/">Privacy notice</a></p>
+        </section>}
         {photo && <p><a href="/accommodation/">Explore our homes</a></p>}
         <a href="/contact/">Contact Sea Shore Housing</a>
       </div>
@@ -62,13 +95,22 @@ const questions = [
     const empty = answers.querySelector('p')!;
     const entries = Array.from(answers.querySelectorAll('details'));
     label.hidden = false;
+    const clear = answers.querySelector('button')!;
+    clear.onclick = () => {
+      input.value = '';
+      input.dispatchEvent(new Event('input'));
+      input.focus();
+    };
     input.oninput = () => {
+      clear.hidden = !input.value;
       const words = input.value.toLowerCase().trim().split(/\s+/);
       for (const entry of entries) {
         const text = (entry.textContent ?? "").toLowerCase();
         entry.hidden = !words.every(word => text.includes(word));
       }
-      empty.hidden = entries.some(entry => !entry.hidden);
+      const count = entries.filter(entry => !entry.hidden).length;
+      empty.hidden = count > 0;
+      answers.querySelector('output')!.textContent = count ? count + (count === 1 ? ' question' : ' questions') : '';
     };
   }
 </script>

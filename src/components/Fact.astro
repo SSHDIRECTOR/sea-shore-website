@@ -5,5 +5,7 @@ interface Props { fact: Fact }
 const { fact } = Astro.props;
 ---
 {fact.placeholder
-  ? <span class="ph">[{fact.value}]</span>
+  ? fact.handbook && import.meta.env.PUBLIC_PREVIEW !== '0'
+    ? <span>{fact.handbook} <a class="source-note" href="/documents/customer-handbook.pdf#page=12">Handbook · to confirm</a></span>
+    : <span class="ph">[{fact.value}]</span>
   : fact.href ? <a href={fact.href}>{fact.value}</a> : <span>{fact.value}</span>}

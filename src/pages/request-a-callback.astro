@@ -53,20 +53,20 @@ const hasErrors = summary.length > 0;
 const cls = (f: FieldName) => (errors[f] ? 'field has-error' : 'field');
 const describedBy = (f: FieldName, hint?: string) => [hint, errors[f] ? `${f}-error` : undefined].filter(Boolean).join(' ') || undefined;
 ---
-<Base title={reference ? 'Request sent' : `${hasErrors ? 'Error: ' : ''}Request a callback`} description="Ask Sea Shore Housing to call you back at a time that is safe for you." noindex>
+<Base title={reference ? 'Preview complete' : `${hasErrors ? 'Error: ' : ''}Request a callback`} description="Ask Sea Shore Housing to call you back at a time that is safe for you." noindex>
   <div class="band band--sea" style="padding-top:2rem">
   <div class="wrap narrow">
   <div class="form-card">
     {reference ? (
       <>
         <div class="panel-success">
-          <h1>Request sent</h1>
+          <h1>Preview complete</h1>
           <p>Your reference is<br /><span class="ref">{reference}</span></p>
         </div>
         <p class="ph-block"><strong>Preview only:</strong> this request was not saved. In the finished service, this page only appears after your request is stored.</p>
         <h2>What happens next</h2>
         <p>A member of staff will contact you at the time you told us is safe. <span class="ph">[When staff check requests, to confirm]</span></p>
-        <p>If you need to speak to someone sooner, call <Fact fact={site.phone} />, <Fact fact={site.hours} />.</p>
+        <p>If you need to speak to someone sooner, call <Fact fact={site.phone} />.</p>
         <p>If someone is in immediate danger, call 999.</p>
       </>
     ) : (
@@ -81,7 +81,7 @@ const describedBy = (f: FieldName, hint?: string) => [hint, errors[f] ? `${f}-er
         <h1>Request a callback</h1>
         <p>Tell us a safe way and time to contact you. A member of staff will get in touch. <span class="ph">[When staff check requests, to confirm]</span></p>
         <p>Do not include details about your situation or health. We will ask about that when we speak to you.</p>
-        <p>You can also call <Fact fact={site.phone} />, <Fact fact={site.hours} />.</p>
+        <p>You can also call <Fact fact={site.phone} />.</p>
 
         <form method="post" action="/request-a-callback/" novalidate>
           <input type="hidden" name="submissionKey" value={submissionKey} />
@@ -136,7 +136,8 @@ const describedBy = (f: FieldName, hint?: string) => [hint, errors[f] ? `${f}-er
 
           <p class="ph-block"><strong>Privacy wording to come:</strong> how we use these details and how long we keep them (D-06). <a href="/privacy/">Privacy notice</a></p>
 
-          <button class="button" type="submit">Send request</button>
+          <button class="button" type="submit" data-fx="submit-states" data-manual>Send request</button>
+          <span role="status" class="visually-hidden"></span>
         </form>
       </>
     )}
@@ -147,14 +148,16 @@ const describedBy = (f: FieldName, hint?: string) => [hint, errors[f] ? `${f}-er
 {hasErrors && <script is:inline>document.getElementById('error-summary')?.focus();</script>}
 <script>
   const form = document.querySelector<HTMLFormElement>('form[action="/request-a-callback/"]');
-  const send = form?.querySelector<HTMLButtonElement>('button[type=submit]');
+  const send = form?.querySelector<HTMLButtonElement & { fxState?: (state: string) => void }>('button[type=submit]');
   if (form && send) {
     form.addEventListener('submit', () => {
       send.disabled = true;
+      send.fxState?.('loading');
       send.textContent = 'Sending request…';
     });
     window.addEventListener('pageshow', () => {
       send.disabled = false;
+      send.fxState?.('');
       send.textContent = 'Send request';
     });
   }

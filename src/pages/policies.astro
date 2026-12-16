@@ -30,19 +30,20 @@ const groups = (Object.keys(policyGroups) as (keyof typeof policyGroups)[]).map(
       <div class="sec__head">
         <h2 id={`docs-${g.key}`}>{g.label}</h2>
       </div>
-      <ul class="doc-list">
-        {g.docs.map((d) => (
-          <li>
-            <a href={`/documents/${d.file}`} download>
-              <Icon name="file" class="doc-list__icon" />
-              <span class="doc-list__title">{d.title}</span>
-              <span class="doc-list__summary">{d.summary}</span>
-              <span class="doc-list__meta">PDF, {d.pages} pages, {d.kb} KB</span>
-              <span class="doc-list__action"><Icon name="download" size={20} /> Download</span>
+      <div class="edition" data-fx="journal-edition">
+        {g.docs.map(d => (
+          <article>
+            <details>
+              <summary>{d.title}</summary>
+              <p>{d.summary}</p>
+            </details>
+            <a href={`/documents/${d.file}`} download aria-label={`Download ${d.title}, PDF, ${d.pages} pages, ${d.kb} KB`}>
+              <Icon name="download" size={19} /> PDF · {d.pages} pages · {d.kb} KB
             </a>
-          </li>
+          </article>
         ))}
-      </ul>
+        <output class="visually-hidden"></output>
+      </div>
     </Section>
   ))}
 
