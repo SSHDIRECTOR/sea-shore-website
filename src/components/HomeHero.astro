@@ -1,69 +1,32 @@
 ---
-// Homepage hero: headline, actions and phone in plain HTML (complete without
-// JavaScript), beside a real bedroom photo from one of our homes. Motion
-// (src/scripts/motion.ts): the headline rises line by line and a navy curtain
-// lifts off the photo. The photo is never hidden, only covered, so it still
-// paints first. The three ways in follow the hero, as one ruled index.
-import { Picture } from 'astro:assets';
+import Shore from './Shore.astro';
 import Icon from './Icon.astro';
-import Fact from './Fact.astro';
-import { site } from '../data/site';
-import bedroom from '../assets/rooms/bedroom.jpg';
+
 
 const routes = [
-  { href: '/find-housing/', title: 'I’m looking for a home', text: 'Who we help, costs and what happens next' },
-  { href: '/refer-someone/', title: 'I’m referring someone', text: 'For support workers and other professionals' },
-  { href: '/residents/', title: 'I already live here', text: 'Repairs, urgent help and complaints' },
+  { href: '/find-housing/', title: 'Find housing', text: 'Who we help, costs and getting started' },
+  { href: '/refer-someone/', title: 'Refer someone', text: 'Referral criteria and how to start' },
+  { href: '/residents/', title: 'I live here', text: 'Repairs, urgent help and complaints' },
 ];
 ---
-<section class="home-hero" aria-labelledby="hero-h">
-  <div class="wrap home-hero__grid">
-    <div class="home-hero__copy">
-      <p class="kicker">Supported housing in Birmingham</p>
-      <h1 id="hero-h" data-split="load">A safe place to live, with support to move forward</h1>
-      <p class="lede" data-fade>Find out if we can help, refer someone you support, or get help if you already live with us.</p>
-      <div class="button-row" data-fade>
-        <a class="button" href="/request-a-callback/" data-magnetic>Request a callback <Icon name="arrow" size={20} /></a>
-        <a class="button button--ghost" href="#how-h">How it works</a>
-      </div>
-      <p class="home-hero__call" data-fade>Prefer to talk? Call <Fact fact={site.phone} /></p>
+<section class="welcome" aria-labelledby="hero-h">
+  <div class="wrap welcome__inner">
+    <div class="welcome__copy">
+      <h1 id="hero-h">A place to<br />call <em>home.</em></h1>
+      <p>Supported housing in Birmingham</p>
+      <nav aria-label="Choose what you need">
+        <ul>
+          {routes.map((route) => (
+            <li>
+              <a href={route.href}>
+                <strong>{route.title} <Icon name="arrow" size={22} /></strong>
+                {route.text}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </div>
-
-    <figure class="home-hero__photo">
-      <div class="frame" data-curtain="load">
-        <Picture
-          src={bedroom}
-          alt="A furnished bedroom with a double bed, bedside table and lamp, a white wardrobe and a light wood-effect floor."
-          formats={['avif', 'webp']}
-          widths={[480, 800, 1100, 1500]}
-          sizes="100vw"
-          loading="eager"
-          fetchpriority="high"
-          decoding="async"
-        />
-        <span class="curtain" aria-hidden="true"></span>
-      </div>
-      <figcaption class="fig"><span class="fig__n">Fig. 01</span> A bedroom in one of our homes</figcaption>
-    </figure>
+    <div class="welcome__art"><Shore /></div>
   </div>
 </section>
-
-<!-- The three ways in sit after the hero, not inside it: the hero pins while its
-     photo grows to full screen, and anything inside it below the fold would never
-     be seen on a laptop screen. They slide up over the photo as the page moves on. -->
-<nav class="home-routes" aria-label="Choose what you need">
-  <div class="wrap home-hero__routes">
-    <ol class="routes">
-      {routes.map((r, i) => (
-        <li data-reveal>
-          <a href={r.href}>
-            <span class="routes__n">0{i + 1}</span>
-            <span class="routes__title">{r.title}</span>
-            <span class="routes__text">{r.text}</span>
-            <Icon name="arrow" class="routes__arrow" />
-          </a>
-        </li>
-      ))}
-    </ol>
-  </div>
-</nav>

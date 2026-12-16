@@ -3,6 +3,7 @@
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import Section from '../../components/Section.astro';
+import RoomIndex from '../../components/RoomIndex.astro';
 import HomeIndex from '../../components/HomeIndex.astro';
 import Icon from '../../components/Icon.astro';
 import Fact from '../../components/Fact.astro';
@@ -11,35 +12,36 @@ import { getProperties } from '../../lib/properties';
 
 const homes = await getProperties();
 ---
-<Base title="Accommodation" description="Shared houses run by Sea Shore Housing across Birmingham, with real photos of the rooms. We show the area, never the address.">
-  <PageHead title="Accommodation" kicker="Our homes" lede="The homes we offer. We show the area, never the address, and we do not publish live room availability." />
+<Base title="Our homes" description="Shared houses run by Sea Shore Housing across Birmingham, with real photos of the rooms. We show the area, never the address.">
+  <PageHead title="Our homes" lede="Shared housing in Birmingham. We keep addresses private. Contact us to check availability." />
 
-  <Section n="01" label="Our homes" labelledby="homes-h">
+  <Section labelledby="homes-h">
     {homes.length
       ? (
         <>
-          <div class="sec__head">
-            <h2 id="homes-h" data-split>Every home, with real photos</h2>
-            <p>Choose a home to see its rooms and what it has. Ask us what is available.</p>
-          </div>
+          <h2 class="visually-hidden" id="homes-h">Browse by area</h2>
           <HomeIndex homes={homes} />
         </>
       )
       : (
-        <div class="sec__head">
-          <h2 id="homes-h" data-split>Details coming soon</h2>
-          <p>Photos and details of our homes are on their way. Ask us what is available.</p>
-        </div>
+        <RoomIndex />
       )}
   </Section>
 
-  <Section n="02" label="Next step" labelledby="cta-h" tone="sand">
+  <Section labelledby="areas-h">
+    <div class="index-split">
+      <h2 id="areas-h">Where we have homes</h2>
+      <p>We have homes in <Fact fact={site.area} />. <a href="/find-housing/#costs-h">Check costs and Housing Benefit</a>.</p>
+    </div>
+  </Section>
+
+  <Section labelledby="cta-h" tone="sand">
     <div class="prop-cta">
       <div>
-        <h2 id="cta-h" data-split>Interested in one of our homes?</h2>
+        <h2 id="cta-h">Interested in one of our homes?</h2>
         <p>Call us on <Fact fact={site.phone} />, <Fact fact={site.hours} />, or ask us to call you back. We can talk you through costs and what is available.</p>
       </div>
-      <a class="button" href="/request-a-callback/" data-magnetic>Request a callback <Icon name="arrow" size={20} /></a>
+      <a class="button" href="/request-a-callback/">Request a callback <Icon name="arrow" size={20} /></a>
     </div>
   </Section>
 </Base>

@@ -1,12 +1,4 @@
 ---
-// A strip of real room photos from our homes, each at its true shape, with a
-// "Fig." caption. Without JavaScript (and on phones, small or low-powered
-// devices, or with reduced motion) it is a native, keyboard-scrollable row
-// with scroll snapping. On capable desktops motion.ts pins the section and
-// scroll moves the strip sideways, with a counter and a slow push into each
-// photo. Captions name the room only: never the area or the address.
-// Pass `photos` to show another set (a home's own photos); `firstFig` sets
-// the first "Fig." number.
 import { Picture } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import bedroom2 from '../assets/rooms/bedroom-2.jpg';
@@ -15,7 +7,7 @@ import lounge2 from '../assets/rooms/lounge-2.jpg';
 import kitchen from '../assets/rooms/kitchen.jpg';
 import bathroom from '../assets/rooms/bathroom.jpg';
 
-interface Props { photos?: { img: ImageMetadata; caption: string; alt: string }[]; firstFig?: number; label?: string }
+interface Props { photos?: { img: ImageMetadata; caption: string; alt: string }[]; label?: string }
 const defaults = [
   { img: kitchen, caption: 'Kitchen', alt: 'A kitchen with dark units, a wooden worktop, black tiles and a freestanding cooker.' },
   { img: bedroom3, caption: 'Bedroom', alt: 'A double bedroom with a navy throw, a skylight and a wooden wardrobe.' },
@@ -23,11 +15,11 @@ const defaults = [
   { img: bedroom2, caption: 'Bedroom', alt: 'A bedroom with a double bed, a radiator under the window and vertical blinds.' },
   { img: bathroom, caption: 'Bathroom', alt: 'A tiled bathroom with a bath and a glass shower screen.' },
 ];
-const { photos = defaults, firstFig = 2, label = 'Photos of rooms in our homes' } = Astro.props;
+const { photos = defaults, label = 'Photos of rooms in our homes' } = Astro.props;
 ---
 <div class="gallery" data-gallery>
-  <ul class="gallery__track" tabindex="0" aria-label={label} data-lenis-prevent-horizontal>
-    {photos.map((p, i) => {
+  <ul class="gallery__track" tabindex="0" aria-label={label}>
+    {photos.map((p) => {
       const landscape = p.img.width > p.img.height;
       return (
         <li class:list={['gallery__item', landscape ? 'is-wide' : 'is-tall']}>
@@ -43,11 +35,71 @@ const { photos = defaults, firstFig = 2, label = 'Photos of rooms in our homes' 
                 decoding="async"
               />
             </div>
-            <figcaption class="fig"><span class="fig__n">Fig. {String(i + firstFig).padStart(2, '0')}</span> {p.caption}</figcaption>
+            <figcaption class="fig">{p.caption}</figcaption>
           </figure>
         </li>
       );
     })}
   </ul>
-  <p class="gallery__count" aria-hidden="true"><span data-gallery-count>01</span> / {String(photos.length).padStart(2, '0')}</p>
+  <div class="gallery-controls wrap" hidden>
+    <button type="button" data-prev>Previous</button>
+    <span aria-live="polite"></span>
+    <button type="button" data-next>Next</button>
+  </div>
+  <dialog aria-label="Enlarged room photo">
+    <form method="dialog"><button autofocus>Close</button></form>
+  </dialog>
 </div>
+<script>
+  // Adapted from Swayform Essentials snap-carousel and lightbox.
+  for (const gallery of document.querySelectorAll<HTMLElement>('[data-gallery]')) {
+    const track = gallery.querySelector('ul')!;
+    const items = Array.from(track.querySelectorAll('li'));
+    const controls = gallery.querySelector<HTMLElement>('.gallery-controls')!;
+    const previous = controls.querySelector('button')!;
+    const next = controls.querySelector<HTMLButtonElement>('[data-next]')!;
+    const count = controls.querySelector('span')!;
+    const dialog = gallery.querySelector('dialog')!;
+    let current = 0;
+
+    function update() {
+      const start = track.getBoundingClientRect().left + parseFloat(getComputedStyle(track).paddingLeft);
+      const distances = items.map(item => Math.abs(item.getBoundingClientRect().left - start));
+      const index = distances.indexOf(Math.min(...distances));
+      current = index;
+      const text = String(current + 1) + ' of ' + items.length;
+      if (text !== count.textContent) count.textContent = text;
+      previous.disabled = current === 0;
+      next.disabled = current === items.length - 1;
+    }
+    function show(index: number) {
+      const offset = items[index].getBoundingClientRect().left - items[0].getBoundingClientRect().left;
+      track.scrollLeft = offset;
+    }
+    if (items.length > 1) {
+      controls.hidden = false;
+      previous.onclick = () => show(current - 1);
+      next.onclick = () => show(current + 1);
+      track.addEventListener('scroll', update);
+      new ResizeObserver(update).observe(track);
+      update();
+    }
+    for (const item of items) {
+      const frame = item.querySelector<HTMLElement>('.frame')!;
+      const photo = frame.querySelector('img')!;
+      const open = document.createElement('button');
+      open.type = 'button';
+      open.className = 'enlarge';
+      open.setAttribute('aria-label', 'Enlarge photo. ' + photo.alt);
+      frame.appendChild(open);
+      open.onclick = () => {
+        const enlarged = photo.cloneNode() as HTMLImageElement;
+        enlarged.loading = 'eager';
+        enlarged.sizes = '95vw';
+        dialog.appendChild(enlarged);
+        dialog.showModal();
+      };
+    }
+    dialog.onclose = () => dialog.querySelector('img')?.remove();
+  }
+</script>

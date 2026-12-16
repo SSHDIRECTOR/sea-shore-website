@@ -1,9 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
+import { nav } from '../data/site';
 ---
 <Base title="Page not found" noindex>
-  <main>
+  <div class="wrap band">
     <h1>Page not found</h1>
-    <p><a href="/">Go to the home page</a></p>
-  </main>
+    <p>Check the address or choose where you want to go.</p>
+    <nav class="topic-links" aria-label="Other pages">
+      {nav.map(item => <a href={item.href}>{item.label}</a>)}
+      <a href="/">Home</a>
+    </nav>
+  </div>
 </Base>

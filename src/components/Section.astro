@@ -1,19 +1,13 @@
 ---
-// Numbered editorial section: a full-width rule that draws in, a label
-// ("01 Inside our homes") in the left columns, content in the rest.
 interface Props {
-  n: string;
-  label: string;
   labelledby: string;
   tone?: 'paper' | 'sand' | 'navy';
   class?: string;
 }
-const { n, label, labelledby, tone = 'paper', class: className } = Astro.props;
+const { labelledby, tone = 'paper', class: className } = Astro.props;
 ---
 <section class:list={['sec', `sec--${tone}`, className]} aria-labelledby={labelledby}>
   <div class="wrap sec__grid">
-    <span class="sec__rule" data-rule aria-hidden="true"></span>
-    <p class="sec__label"><span class="sec__n">{n}</span> {label}</p>
     <div class="sec__body"><slot /></div>
   </div>
   <slot name="after" />
