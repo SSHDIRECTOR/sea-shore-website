@@ -9,7 +9,8 @@ try {
     page.setDefaultTimeout(5000)
     const go = path => page.goto('http://127.0.0.1:4813/' + path, { waitUntil: 'domcontentloaded' })
     await go('')
-    assert.equal(await page.locator('.portal').count(), 3)
+    assert.equal(await page.locator('.choices a').count(), 3)
+    assert.equal(await page.locator('.motion').isVisible(), false)
     if (width === 390) {
       await page.click('.menu summary')
       await page.waitForSelector('.menu[open]')
@@ -49,7 +50,7 @@ try {
       if (width > 900) {
         const title = await room.locator('.prop-index__title').textContent()
         await page.waitForFunction(name => document.querySelector('.area-preview figcaption')?.textContent === name, title)
-        assert.equal(await page.locator('.filmstrip img').count(), 2)
+        assert.equal(await page.locator('.area-preview img').count(), 1)
       }
       await room.press('Enter')
       await page.waitForSelector('.room-view[open]')
@@ -61,6 +62,16 @@ try {
       await page.waitForSelector('[data-rooms] a:focus')
     }
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+    for (const path of ['support/', 'refer-someone/', 'policies/']) {
+      await go(path)
+      const block = page.locator('[data-fx="feature-tour"], [data-fx="journal-edition"]').first()
+      await block.locator('summary').first().click()
+      await block.locator('summary').nth(1).click()
+      assert.equal(await block.locator('details[open]').count(), 2)
+      assert.match(await block.locator('output').textContent(), /expanded/)
+      await page.click('.footer-legal button')
+      assert.equal(await page.locator('h1:focus').count(), 1)
+    }
     await go('request-a-callback/')
     assert.equal(await page.locator('form').count(), 0)
     console.log(width, 'checks passed')

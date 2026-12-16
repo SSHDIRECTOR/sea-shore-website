@@ -1,32 +1,70 @@
 ---
-import Shore from './Shore.astro';
 import Icon from './Icon.astro';
 
-
 const routes = [
-  { href: '/find-housing/', title: 'Find housing', text: 'Who we help, costs and getting started' },
-  { href: '/refer-someone/', title: 'Refer someone', text: 'Referral criteria and how to start' },
-  { href: '/residents/', title: 'I live here', text: 'Repairs, urgent help and complaints' },
-];
+  { href: '/find-housing/', title: 'Find housing', text: 'Who we help, costs and how to apply', icon: 'home' },
+  { href: '/refer-someone/', title: 'Refer someone', text: 'Guidance for professionals', icon: 'people' },
+  { href: '/residents/', title: 'I live here', text: 'Repairs, urgent help and complaints', icon: 'key' },
+] as const;
 ---
-<section class="welcome" aria-labelledby="hero-h">
-  <div class="wrap welcome__inner">
-    <div class="welcome__copy">
-      <h1 id="hero-h">A place to<br />call <em>home.</em></h1>
-      <p>Supported housing in Birmingham</p>
-      <nav aria-label="Choose what you need">
-        <ul>
-          {routes.map((route) => (
-            <li>
-              <a href={route.href}>
-                <strong>{route.title} <Icon name="arrow" size={22} /></strong>
-                {route.text}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    </div>
-    <div class="welcome__art"><Shore /></div>
+<section class="tide" aria-labelledby="hero-h">
+  <div id="seascape" inert aria-hidden="true"></div>
+  <div class="wrap tide-copy">
+    <h1 id="hero-h">A place to<br />call <em>home.</em></h1>
+    <p>Supported housing in Birmingham</p>
+    <a href="/accommodation/" class="button">Explore our homes <Icon name="arrow" /></a>
   </div>
+  <button type="button" class="motion" hidden>Pause motion</button>
 </section>
+<nav class="wrap choices" aria-label="Choose what you need">
+  {routes.map(route => (
+    <a href={route.href}>
+      <Icon name={route.icon} size={32} />
+      <strong>{route.title} <Icon name="arrow" /></strong>
+      <span>{route.text}</span>
+    </a>
+  ))}
+</nav>
+<script is:inline type="module">
+  const host = document.querySelector('#seascape');
+  const control = document.querySelector('.motion');
+  const preference = matchMedia('(prefers-reduced-motion: reduce)');
+  let player;
+  let paused = false;
+
+  function displayMotion() {
+    player.play(!paused);
+    control.toggleAttribute('data-paused', paused);
+    control.textContent = paused ? 'Play motion' : 'Pause motion';
+  }
+
+  async function start() {
+    if (preference.matches || navigator.connection?.saveData) return;
+    try {
+      const {mount} = await import('/forma/sea-shore.mjs');
+      if (preference.matches || player) return;
+      player = mount(host, { at: 1.3 });
+      player.stage.style.cssText = 'height:100%;aspect-ratio:auto';
+      player.stage.querySelector('.access').style.display = 'none';
+      player.refresh();
+      host.classList.add('loaded');
+      control.hidden = false;
+      control.onclick = () => {
+        paused = !paused;
+        displayMotion();
+      };
+    } catch {
+      host.hidden = true;
+      control.hidden = true;
+    }
+  }
+  preference.addEventListener('change', () => {
+    if (preference.matches) {
+      player?.destroy();
+      player = undefined;
+      control.hidden = true;
+      host.classList.remove('loaded');
+    } else start();
+  });
+  start();
+</script>

@@ -3,7 +3,7 @@
 interface Props { items: { q: string; a?: string }[] }
 const { items } = Astro.props;
 ---
-<div class="faq">
+<div class="faq" data-fx="accordion">
   {items.map((i) => (
     <details>
       <summary>{i.q}</summary>

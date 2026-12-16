@@ -5,46 +5,46 @@ colors:
   charcoal: "#232a35"
   blue: "#0096dc"
   cyan: "#00abec"
-  ink: "{colors.charcoal}"
-  navy: "color-mix(in srgb, #0096dc 56%, #232a35)"
-  navy-deep: "{colors.charcoal}"
+  ink: "#10101a"
+  navy: "#191858"
+  navy-deep: "#11113e"
   paper: "#ffffff"
-  sand: "#f2faff"
-  sea: "#eff9fe"
+  sand: "#edf8fd"
+  sea: "#edf8fd"
   sea-deep: "#dbf2fc"
-  muted: "#4c5665"
-  focus: "#ffbf47"
+  muted: "#484c65"
+  focus: "#5de6ff"
   error: "#b10e1e"
   success: "#00703c"
 typography:
   display:
     fontFamily: "Arial, Helvetica, Liberation Sans, Arimo, sans-serif"
-    fontSize: "clamp(2.15rem, 4.4vw, 3.55rem)"
+    fontSize: "clamp(4.3rem, 7vw, 6rem)"
     fontWeight: 700
-    lineHeight: 1.12
+    lineHeight: 1.06
     letterSpacing: "-0.015em"
   heading:
     fontFamily: "Arial, Helvetica, Liberation Sans, Arimo, sans-serif"
-    fontSize: "clamp(1.7rem, 4.2vw, 2.5rem)"
+    fontSize: "clamp(1.95rem, 3.45vw, 3.5rem)"
     fontWeight: 700
-    lineHeight: 1.12
+    lineHeight: 1.06
   body:
     fontFamily: "Arial, Helvetica, Liberation Sans, Arimo, sans-serif"
     fontSize: "1.125rem"
     fontWeight: 400
-    lineHeight: 1.65
+    lineHeight: 1.55
   label:
     fontFamily: "Arial, Helvetica, Liberation Sans, Arimo, sans-serif"
     fontSize: "1rem"
     fontWeight: 700
 rounded:
-  sm: "0px"
-  md: "0px"
-  lg: "0px"
-  pill: "0px"
+  sm: ".6rem"
+  md: ".9rem"
+  lg: "1.4rem"
+  pill: "2rem"
 spacing:
-  section: "clamp(3rem, 6vw, 6rem)"
-  gutter: "clamp(1.25rem, 5vw, 5rem)"
+  section: "clamp(3.25rem, 6.2vw, 6rem)"
+  gutter: "max(6vw, (100vw - 80rem) / 2)"
 components:
   button-primary:
     backgroundColor: "{colors.navy}"
@@ -69,28 +69,18 @@ components:
     height: "50px"
 ---
 
-# Design System: Sea Shore Housing
+# Sea Shore Housing × FORMA
 
-## SSH × Swayform
+Use the original Sea Shore artwork with its HOUSING lettering. Set page text in the Arial stack. Keep the three main routes in the same order across the header, homepage and task links. Urgent help sits outside the mobile menu.
 
-The homepage opens with three equally prominent links for housing, referrals and residents. Keep them above the illustrated doorway on small screens. The main menu follows this order, then Our homes and Contact. Urgent help stays visible beside the navigation. Preserve the emergency instruction and the phone and out-of-hours routes.
+## Composition
 
-## Type and layout
+The Composer scene combines Tidal Field with Light Caustics on indigo. Preserve the left reading area on desktop and place the wave below the heading on phones. Use the exported stills for secondary pages and reduced motion. Keep the live scene decorative and provide an HTML pause button. The gallery and directory use real SSH photographs. Show one complete selection at a time in the directory. Draft homes are excluded from the private static build.
 
-Use the Arial-based sans-serif stack specified in the live HOUSING lettering. The Sea Shore wordmark remains the original image. The source typeface for that wordmark is unconfirmed. Keep reading columns near 65 characters and allow labels to wrap. Align titles, descriptions and actions on a common edge. Use more space between tasks than between a task and its hint.
+## Reading and action
 
-Use white and pale blue surfaces. Use logo charcoal (#232a35), blue (#0096dc) and cyan (#00abec), with a darker blend for link contrast. Group information through alignment and spacing. Keep square corners, unboxed lists and visible focus rings. Reserve numbers for sequences and counts. Preserve links, form boundaries, status messages and the yellow preview treatment for unverified content.
+Lead with the visitor’s task. Group content through spacing, type and pale blue fields. Use dark ink for text and cyan for emphasis on indigo. Keep the original wordmark intact. Give every control a visible keyboard focus indicator. Use Calm timings for short feedback and scene entry. Keep navigation available without scripting.
 
-## Interactions
+## Service information
 
-The public pages adapt the Swayform Essentials menu, gallery, lightbox, question filter and submission feedback patterns. Use native scrolling and keep the navigation, photos, answers and form accessible with scripting disabled. Honour reduced motion. This supersedes the cinematic presentation in ADR-004.
-
-On wide screens a focused or hovered area previews its photograph. A single activation opens the property. On touch screens associate each image with its own link. Show only approved homes on production and use the matching room photos. Keep addresses, postcodes and live availability private.
-
-The callback form uses the server response for errors and confirmation. Keep safe contact choices explicit. Professional referrals start with a callback and case information travels through the agreed secure route.
-
-## Coastal illustrations
-
-The blue arch and steps on the homepage are an imaginary scene. The sea, rooflines, lighthouse, bridge and boat are decorative illustrations. Keep these separate from room photographs so visitors can tell what the accommodation looks like. Use original property photographs for the directory and room viewer.
-
-The welcome links change the light in the scene on focus and hover. Keep the labels readable with the effects switched off. Use the smaller coastal illustrations alongside the breadcrumb on phones. Room details and long breadcrumbs take priority over decoration.
+The customer handbook and policies inform the preview summaries. Contact details from page 12 stay labelled pending review. Keep sensitive case details out of callback requests. The static preview points to the handbook, and the server prototype validates inputs without storing a request.

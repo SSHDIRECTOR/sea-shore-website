@@ -3,12 +3,14 @@ import Base from '../layouts/Base.astro';
 import { nav } from '../data/site';
 ---
 <Base title="Page not found" noindex>
-  <div class="wrap band">
+  <section class="lost"><div class="wrap">
+    <strong>404</strong>
     <h1>Page not found</h1>
     <p>Check the address or choose where you want to go.</p>
     <nav class="topic-links" aria-label="Other pages">
       {nav.map(item => <a href={item.href}>{item.label}</a>)}
       <a href="/">Home</a>
+      <a href="/residents/#repairs">Report a repair</a>
     </nav>
-  </div>
+  </div></section>
 </Base>

@@ -2,7 +2,7 @@
 import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Fact from '../components/Fact.astro';
-import Copy from '../components/Copy.astro';
+
 import Icon from '../components/Icon.astro';
 import Faq from '../components/Faq.astro';
 import PageHead from '../components/PageHead.astro';
@@ -16,8 +16,8 @@ const homes = await getProperties();
 const steps = [
   { title: 'Get in touch', text: 'Request a callback or phone us.' },
   { title: 'We call you', text: 'At the time you told us is safe.' },
-  { title: 'Meet and view', ph: '[Steps to confirm]' },
-  { title: 'Decision', ph: '[Who decides and how, to confirm]' },
+  { title: 'Talk through your needs', text: 'We discuss your housing needs and explain what happens next.' },
+  { title: 'Decision', text: 'We explain the decision. If your referral is unsuccessful, you can appeal.' },
 ];
 ---
 <Base title="Find housing" description="Looking for supported housing in Birmingham? See who Sea Shore Housing can help, where our homes are, and what happens after you get in touch.">
@@ -34,7 +34,8 @@ const steps = [
     <div class="split-photo">
       <div>
         <h2 id="who-h">Who we can help</h2>
-        <Copy note="Eligibility in plain English, signed off by the service lead (D-04). No promises about placement or timing." />
+        <p>We assess adults aged 18 and over in Birmingham who need support with housing. This can include people facing homelessness or finding it difficult to live independently.</p>
+        <p><a href="/documents/referral-initial-assessment-and-allocation-policy.pdf">Read our eligibility criteria (PDF)</a></p>
         <h3 style="margin-top:2rem">Where our housing is</h3>
         <p>We have housing in <Fact fact={site.area} />. We do not publish property addresses.</p>
       </div>
@@ -60,7 +61,7 @@ const steps = [
   <Section labelledby="costs-h">
     <div class="sec__head">
       <h2 id="costs-h">Costs and Housing Benefit</h2>
-      <p>Every situation is different, so we talk costs through with you. Call us on <Fact fact={site.phone} />, <Fact fact={site.hours} />, or <a href="/request-a-callback/">ask us to call you back</a>. We can explain what Housing Benefit may cover and what is available.</p>
+      <p>Every situation is different, so we talk costs through with you. Call us on <Fact fact={site.phone} />, or <a href="/request-a-callback/">ask us to call you back</a>. We can explain what Housing Benefit may cover and what is available.</p>
     </div>
   </Section>
 
@@ -70,7 +71,7 @@ const steps = [
       {steps.map((s, i) => (
         <li class="steps__item">
           <span class="steps__n">{String(i + 1).padStart(2, '0')}</span>
-          <div><h3>{s.title}</h3><p>{s.text} {s.ph && <span class="ph">{s.ph}</span>}</p></div>
+          <div><h3>{s.title}</h3><p>{s.text}</p></div>
         </li>
       ))}
     </ol>
@@ -83,10 +84,10 @@ const steps = [
         <div class="button-row" style="margin-top:1.5rem">
           <a class="button" href="/request-a-callback/">Request a callback <Icon name="arrow" size={20} /></a>
         </div>
-        <p style="margin-top:1rem">Or call <Fact fact={site.phone} />, <Fact fact={site.hours} />.</p>
+        <p style="margin-top:1rem">Or call <Fact fact={site.phone} />.</p>
       </div>
       <div>
-        <Faq items={[{ q: 'Who can apply?' }, { q: 'Can I see a room first?' }, { q: 'How long can I stay?' }, { q: 'Can I bring my belongings?' }]} />
+        <Faq items={[{ q: 'Who can apply?', a: 'Our referral policy covers adults aged 18 and over in Birmingham. We assess each person’s circumstances.' }, { q: 'Can I see a room first?', a: 'Ask the Housing Team about arranging a visit. You can also browse example rooms on Our homes.' }, { q: 'How long can I stay?', a: 'Your agreement sets out the conditions of your stay. Your support worker can help you plan your next move.' }, { q: 'Can I bring my belongings?', a: 'Check with the Housing Team before you move so you know what is provided and what will fit.' }]} />
       </div>
     </div>
   </Section>

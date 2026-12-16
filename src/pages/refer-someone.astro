@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Fact from '../components/Fact.astro';
-import Copy from '../components/Copy.astro';
+
 import Icon from '../components/Icon.astro';
 import PageHead from '../components/PageHead.astro';
 import { site } from '../data/site';
@@ -13,12 +13,18 @@ import { site } from '../data/site';
     <div class="wrap split split--wide-left">
       <div>
         <h2>Referral criteria</h2>
-        <Copy note="Who Sea Shore accepts referrals for and who makes the decision (D-04)." />
+        <div class="tour" data-fx="feature-tour">
+          <p>Our policy covers adults aged 18 and over in Birmingham who need support with housing.</p>
+          <details><summary>Where should I send a referral?</summary><p>The preferred route is through Birmingham City Council. Contact the Housing Team to check the route for your scheme before sharing information.</p></details>
+          <details><summary>What does the assessment cover?</summary><p>We discuss housing needs, support needs and risks with the applicant. We involve their representative where appropriate.</p></details>
+          <output class="visually-hidden"></output>
+          <p><a href="/documents/referral-initial-assessment-and-allocation-policy.pdf">Read the referral and allocation policy (PDF)</a></p>
+        </div>
         <h2 style="margin-top:2rem">How to refer</h2>
         <ol class="steps-grid" style="grid-template-columns:1fr">
           <li class="step"><span class="step-icon"><Icon name="chat" /></span><h3>Request a callback</h3><p>Choose “I’m a professional making a referral”, or phone us.</p></li>
           <li class="step"><span class="step-icon"><Icon name="shield" /></span><h3>Share details securely</h3><p>We contact you to agree a secure way to share referral information.</p></li>
-          <li class="step"><span class="step-icon"><Icon name="check" /></span><h3>Decision</h3><p><span class="ph">[Decision and next steps to confirm]</span></p></li>
+          <li class="step"><span class="step-icon"><Icon name="check" /></span><h3>Decision</h3><p>We explain the outcome and any next steps to the applicant. The policy explains how to appeal.</p></li>
         </ol>
       </div>
       <aside>
@@ -26,7 +32,7 @@ import { site } from '../data/site';
         <div class="contact-card" style="margin-top:1.25rem">
           <h2>Start a referral</h2>
           <p><a class="button" href="/request-a-callback/?type=professional" style="width:100%">Request a referral callback</a></p>
-          <p>Or call <Fact fact={site.phone} />, <Fact fact={site.hours} />.</p>
+          <p>Or call <Fact fact={site.phone} />.</p>
         </div>
       </aside>
     </div>

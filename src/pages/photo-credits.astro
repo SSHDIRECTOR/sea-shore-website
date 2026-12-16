@@ -40,7 +40,7 @@ const credits = (h: (typeof homes)[number]) => [...new Set(h.data.photos.map((p)
       <table class="ruled-table">
         <thead><tr><th scope="col">Page</th><th scope="col">Photos</th><th scope="col">Credit</th></tr></thead>
         <tbody>
-          <tr><td>Home, Find housing, Support and About us</td><td>Rooms in our homes</td><td>Sea Shore Housing, own photos</td></tr>
+          <tr><td>Home, Our homes, Find housing, Support and About us</td><td>Rooms in our homes</td><td>Sea Shore Housing, own photos</td></tr>
           {homes.map((h) => (
             <tr><td><a href={`/accommodation/${h.id}/`}>{h.data.name}</a></td><td>{h.data.photos.length}</td><td>{credits(h)}</td></tr>
           ))}

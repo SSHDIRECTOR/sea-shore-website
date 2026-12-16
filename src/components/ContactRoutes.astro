@@ -8,6 +8,7 @@ const id = `contact-${heading.toLowerCase().replace(/[^a-z]+/g, '-')}`;
 ---
 <section class="contact-card" aria-labelledby={id}>
   {level === 2 ? <h2 id={id}>{heading}</h2> : <h3 id={id}>{heading}</h3>}
+  <p><a href="/documents/customer-handbook.pdf#page=12">Contact numbers in the customer handbook (PDF, page 12)</a></p>
   <dl>
     <div><dt><Icon name="phone" /> Phone</dt><dd><Fact fact={site.phone} /></dd></div>
     <div><dt><Icon name="clock" /> Opening hours</dt><dd><Fact fact={site.hours} /></dd></div>
@@ -15,7 +16,7 @@ const id = `contact-${heading.toLowerCase().replace(/[^a-z]+/g, '-')}`;
     <div><dt><Icon name="chat" /> If you cannot use the phone</dt><dd><Fact fact={site.textRelay} /></dd></div>
   </dl>
   <div class="urgent">
-    <strong>Urgent help or out of hours</strong>
+    <strong>Emergency repairs outside office hours</strong>
     <p><Fact fact={site.urgent} /></p>
     <p>If someone is in immediate danger, call 999.</p>
   </div>
