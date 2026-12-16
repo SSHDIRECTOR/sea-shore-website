@@ -38,7 +38,7 @@ const more = p.photos.slice(1).map((ph) => ({ img: ph.file, caption: ph.descript
       {cover
         ? (
           <figure style="margin:0">
-            <div class="frame">
+            <div class="frame" style={`view-transition-name: room-${property.id}`}>
               <Picture src={cover.file} alt={cover.description} formats={['avif', 'webp']} widths={[480, 800, 1200, 1600]} sizes="(min-width: 82rem) 74rem, 92vw" loading="eager" fetchpriority="high" decoding="async" />
             </div>
             <figcaption class="fig">{cover.description}</figcaption>

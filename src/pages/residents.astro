@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import Fact from '../components/Fact.astro';
 
-import Icon from '../components/Icon.astro';
 import PageHead from '../components/PageHead.astro';
 import ContactRoutes from '../components/ContactRoutes.astro';
 import { site } from '../data/site';
@@ -10,18 +9,14 @@ import { site } from '../data/site';
 <Base title="I live here: repairs, help and complaints" description="Already living with Sea Shore Housing? Get urgent help, report a repair, raise a safeguarding concern or make a complaint.">
   <PageHead title="I live here" lede="Get a repair, urgent help, or make a complaint." />
 
-  <section class="band" style="padding-bottom:2rem">
-    <div class="wrap">
-      <ul class="tiles">
-        <li class="tile tile--urgent"><span class="tile-icon"><Icon name="alert" /></span><a href="#urgent">Urgent help</a></li>
-        <li class="tile"><span class="tile-icon"><Icon name="wrench" /></span><a href="#repairs">Report a repair</a></li>
-        <li class="tile"><span class="tile-icon"><Icon name="shield" /></span><a href="#safeguarding">Worried about someone</a></li>
-        <li class="tile"><span class="tile-icon"><Icon name="chat" /></span><a href="#complaints">Make a complaint</a></li>
-      </ul>
-    </div>
-  </section>
+  <nav class="wrap topic-links" aria-label="Help for residents">
+    <a href="#urgent">Urgent help</a>
+    <a href="#repairs">Report a repair</a>
+    <a href="#safeguarding">Worried about someone</a>
+    <a href="#complaints">Make a complaint</a>
+  </nav>
 
-  <section class="band" style="padding-top:1rem">
+  <section class="band">
     <div class="wrap split split--wide-left" style="align-items:start">
       <div>
         <h2 id="urgent">Urgent help</h2>

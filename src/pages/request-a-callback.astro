@@ -61,12 +61,11 @@ const describedBy = (f: FieldName, hint?: string) => [hint, errors[f] ? `${f}-er
       <>
         <div class="panel-success">
           <h1>Preview complete</h1>
-          <p>Your reference is<br /><span class="ref">{reference}</span></p>
+          <p>Test reference<br /><span class="ref">{reference}</span></p>
         </div>
-        <p class="ph-block"><strong>Preview only:</strong> this request was not saved. In the finished service, this page only appears after your request is stored.</p>
-        <h2>What happens next</h2>
-        <p>A member of staff will contact you at the time you told us is safe. <span class="ph">[When staff check requests, to confirm]</span></p>
-        <p>If you need to speak to someone sooner, call <Fact fact={site.phone} />.</p>
+        <p class="ph-block"><strong>Test complete.</strong> No request was saved or sent to the Housing Team. You will not receive a call.</p>
+        <h2>Speak to the Housing Team</h2>
+        <p>Call <Fact fact={site.phone} />.</p>
         <p>If someone is in immediate danger, call 999.</p>
       </>
     ) : (
@@ -79,8 +78,7 @@ const describedBy = (f: FieldName, hint?: string) => [hint, errors[f] ? `${f}-er
           </div>
         )}
         <h1>Request a callback</h1>
-        <p>Tell us a safe way and time to contact you. A member of staff will get in touch. <span class="ph">[When staff check requests, to confirm]</span></p>
-        <p>Do not include details about your situation or health. We will ask about that when we speak to you.</p>
+        <p class="ph-block"><strong>Test form only.</strong> Use fictional details. This form checks your answers without saving them or requesting a call.</p>
         <p>You can also call <Fact fact={site.phone} />.</p>
 
         <form method="post" action="/request-a-callback/" novalidate>
@@ -136,7 +134,7 @@ const describedBy = (f: FieldName, hint?: string) => [hint, errors[f] ? `${f}-er
 
           <p class="ph-block"><strong>Privacy wording to come:</strong> how we use these details and how long we keep them (D-06). <a href="/privacy/">Privacy notice</a></p>
 
-          <button class="button" type="submit" data-fx="submit-states" data-manual>Send request</button>
+          <button class="button" type="submit" data-fx="submit-states" data-manual>Check test details</button>
           <span role="status" class="visually-hidden"></span>
         </form>
       </>
@@ -153,12 +151,12 @@ const describedBy = (f: FieldName, hint?: string) => [hint, errors[f] ? `${f}-er
     form.addEventListener('submit', () => {
       send.disabled = true;
       send.fxState?.('loading');
-      send.textContent = 'Sending request…';
+      send.textContent = 'Checking details…';
     });
     window.addEventListener('pageshow', () => {
       send.disabled = false;
       send.fxState?.('');
-      send.textContent = 'Send request';
+      send.textContent = 'Check test details';
     });
   }
 </script>

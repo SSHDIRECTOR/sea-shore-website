@@ -1,3 +1,4 @@
+import { areaNames } from './areas';
 // Single source for public contact facts. Every value here is a PLACEHOLDER
 // until the service owner verifies it (docs/decisions.md D-01, D-02).
 // `placeholder: true` makes components render it in the visible "to confirm" style,
@@ -12,7 +13,7 @@ export const site = {
   email: { value: 'Email address to confirm', handbook: 'info@seashorehousing.co.uk', placeholder: true, href: undefined },
   urgent: { value: 'Emergency repairs number to confirm', handbook: '07771 118787', placeholder: true },
   textRelay: { value: 'Accessible alternative contact to confirm', placeholder: true },
-  area: { value: 'Birmingham: Acocks Green, Billesley, Hall Green, Harborne, Hodge Hill, Northfield, Tyseley and Ward End', placeholder: false }, // confirmed by owner 9 Dec 2026
+  area: { value: 'Birmingham: ' + areaNames, placeholder: false }, // confirmed by owner 9 Dec 2026
   legalEntity: { value: 'Legal entity and company number to confirm', placeholder: true }, // D-05
 } satisfies Record<string, Fact>;
 

@@ -29,8 +29,8 @@ for (const layer of [wave, shader]) {
   layer.cfg = { ...applyPersonality(layer.cfg, 'calm'), tint: '#00abec',
     interactive: false, quality: .75, frameCap: 24, speed: .36 };
 }
-Object.assign(wave.cfg, {tint: '#48e5ff', detail: 65, scale: 116});
-Object.assign(scene, {name: 'Sea Shore Housing', bg: '#191858', halo: '#3134b0',
+Object.assign(wave.cfg, {tint: '#80f6ff', detail: 65, scale: 116});
+Object.assign(scene, {name: 'Sea Shore Housing', bg: '#00192c', halo: '#0089bb',
   ambient: 78, layers: [wave, shader] });
 const json = portable(scene, 'json');
 assert.deepEqual(fromSpec(JSON.parse(json)).scene, scene);
@@ -45,7 +45,7 @@ fs.writeFileSync('src/styles/forma.css', `/* Generated from FORMA Calm */\n:root
 }\n`);
 
 const catalogue = require(path.join(dist, '../mcp/snapshot/catalogue.json'));
-const components = ['accordion', 'feature-tour', 'journal-edition', 'studio-footer', 'submit-states'];
+const components = ['accordion', 'feature-tour', 'journal-edition', 'studio-footer', 'submit-states','bar-reveal'];
 const scripts = components.map(slug => {
   const item = catalogue.essentials.items.find(entry => entry.slug === slug);
   return '// ' + slug + '\n' + item.js.trim();

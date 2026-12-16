@@ -89,3 +89,14 @@ document.querySelectorAll('[data-fx="submit-states"]').forEach(function(b){
  })
 })
 })();
+// bar-reveal
+(function(){
+var calm=function(){return matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.motion==='reduce'}
+var inView=function(el,fn){if(!('IntersectionObserver' in window))return fn();var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){o.disconnect();fn()}},{threshold:.25});o.observe(el)}
+document.querySelectorAll('[data-fx="bar-reveal"]').forEach(function(l){
+ if(l.fxReady)return;l.fxReady=1
+ Array.prototype.forEach.call(l.children,function(li,i){li.style.setProperty('--i',i)})
+ if(calm())return
+ l.classList.add('is-armed');inView(l,function(){l.classList.add('is-in')})
+})
+})();

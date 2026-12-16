@@ -4,7 +4,11 @@ for (const list of document.querySelectorAll<HTMLOListElement>('[data-directory]
   const wide = matchMedia('(min-width: 56rem)');
   const preview = document.createElement('figure');
   preview.className = 'area-preview';
+  // The matching text link is the keyboard target. A pointer can also use the large photo.
   preview.setAttribute('aria-hidden', 'true');
+  preview.addEventListener('click', event => {
+    active?.dispatchEvent(new MouseEvent('click', event));
+  });
   const directory = document.createElement('div');
   directory.className = 'area-directory';
   list.parentElement!.insertBefore(directory, list);

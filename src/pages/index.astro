@@ -9,17 +9,30 @@ import Section from '../components/Section.astro';
 import { site } from '../data/site';
 import kitchen2 from '../assets/rooms/kitchen-2.jpg';
 
+const routes = [
+  { href: '/find-housing/', title: 'Find housing', text: 'Who we help, costs and how to apply' },
+  { href: '/refer-someone/', title: 'Refer someone', text: 'Guidance for professionals' },
+  { href: '/residents/', title: 'I live here', text: 'Repairs, urgent help and complaints' },
+] as const;
 ---
 <Base title="Supported housing" description="Sea Shore Housing provides supported housing for adults in Birmingham. Find out if we can help, refer someone you support, or get help if you live with us.">
   <HomeHero />
 
-  <Section labelledby="homes-h" class="sec--gallery">
-    <div class="sec__head">
-      <h2 id="homes-h">Inside our homes</h2>
-      <p>Every photo here was taken in one of our homes. We do not publish addresses or live room availability. <a href="/accommodation/">Explore our homes</a>.</p>
-    </div>
-    <RoomGallery slot="after" />
-  </Section>
+  <div class="wrap home-index">
+    <nav class="choices" aria-label="Choose what you need">
+      {routes.map(route => (
+        <a href={route.href}>
+          <strong>{route.title} <Icon name="arrow" /></strong>
+          <span>{route.text}</span>
+        </a>
+      ))}
+    </nav>
+    <section aria-labelledby="homes-h">
+      <h2 class="visually-hidden" id="homes-h">Inside our homes</h2>
+      <RoomGallery />
+      <p class="gallery-credit">Photographed in Sea Shore homes. <a href="/accommodation/#areas-h">See our areas in Birmingham</a>.</p>
+    </section>
+  </div>
 
   <Section labelledby="help-h" tone="sand">
     <div class="index-split">
