@@ -82,10 +82,10 @@ const more = p.photos.slice(1).map((ph) => ({ img: ph.file, caption: ph.descript
     <div class="prop-cta">
       <div>
         <h2 id="cta-h">Interested in this home?</h2>
-        <p>Call us on <Fact fact={site.phone} />, or ask us to call you back. We can talk you through costs, Housing Benefit and what is available. We do not publish the address or which rooms are free.</p>
+        <p>Call us on <Fact fact={site.phone} /> to ask about costs or arrange a viewing.</p>
         <p style="margin-top:.75rem"><a class="text-link" href="/accommodation/">All our homes <Icon name="arrow" size={18} /></a></p>
       </div>
-      <a class="button" href="/request-a-callback/">Request a callback <Icon name="arrow" size={20} /></a>
+      <a class="button" href={site.phone.href}>Call {site.phone.value} <Icon name="arrow" size={20} /></a>
     </div>
   </Section>
 </Base>

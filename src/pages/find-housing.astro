@@ -14,15 +14,20 @@ import bedroom2 from '../assets/rooms/bedroom-2.jpg';
 
 const homes = await getProperties();
 const steps = [
-  { title: 'Get in touch', text: 'Request a callback or phone us.' },
-  { title: 'We call you', text: 'At the time you told us is safe.' },
-  { title: 'Talk through your needs', text: 'We discuss your housing needs and explain what happens next.' },
-  { title: 'Decision', text: 'We explain the decision. If your referral is unsuccessful, you can appeal.' },
+  { title: 'Call or message us on WhatsApp', text: 'Ask questions, request room photos or talk through the paperwork. We usually reply in around 10 minutes, but it can take longer.' },
+  { title: 'Discuss your needs', text: 'We assess your housing and support needs and explain our decision. You can appeal if your referral is unsuccessful.' },
+  { title: 'Ask for a viewing', text: 'If a suitable room is available, you can view it and move in quickly. If there is no room, we will refer you to another housing provider.' },
+  { title: 'Get help moving', text: 'We can help you understand the paperwork, including ending an old tenancy and sorting out Universal Credit and Housing Benefit.' },
 ];
 ---
 <Base title="Find housing" description="Looking for supported housing in Birmingham? See who Sea Shore Housing can help, where our homes are, and what happens after you get in touch.">
   <PageHead title="Find housing" lede="See who can apply, what it costs and how to get in touch." />
 
+  <div class="wrap">
+    <p><strong>Applicants must already be claiming Universal Credit.</strong> Other benefits alongside it are fine.</p>
+    <p>Residents pay a £25 weekly service charge. We do not charge residents rent or a deposit.</p>
+    <a class="button" href={site.phone.href}>Call {site.phone.value}</a>
+  </div>
   <nav class="wrap topic-links" aria-label="On this page">
     <a href="#who-h">Who we help</a>
     <a href="#costs-h">Costs and benefits</a>
@@ -35,16 +40,15 @@ const steps = [
       <div>
         <h2 id="who-h">Who we can help</h2>
         <p>We assess adults aged 18 and over in Birmingham who need support with housing. This can include people facing homelessness or finding it difficult to live independently.</p>
-        <p><a href="/documents/referral-initial-assessment-and-allocation-policy.pdf">Read our eligibility criteria (PDF)</a></p>
         <h3 style="margin-top:2rem">Where we have homes</h3>
         <p>Our homes are in <Fact fact={site.area} />. We do not publish property addresses.</p>
         <p><a href="/accommodation/#areas-h">Compare distances from the city centre</a></p>
       </div>
       <figure class="split-photo__fig">
         <div class="frame frame--deep">
-          <Picture src={bedroom2} alt="A bedroom in one of our homes, with a double bed and vertical blinds." formats={['avif', 'webp']} widths={[500, 800, 1100]} sizes="(min-width: 64rem) 34vw, 100vw" loading="lazy" decoding="async" />
+          <Picture src={bedroom2} alt="An example bedroom, with a double bed and vertical blinds." formats={['avif', 'webp']} widths={[500, 800, 1100]} sizes="(min-width: 64rem) 34vw, 100vw" loading="lazy" decoding="async" />
         </div>
-        <figcaption class="fig">A bedroom in one of our homes</figcaption>
+        <figcaption class="fig">An example bedroom</figcaption>
       </figure>
     </div>
   </Section>
@@ -61,13 +65,13 @@ const steps = [
 
   <Section labelledby="costs-h">
     <div class="sec__head">
-      <h2 id="costs-h">Costs and Housing Benefit</h2>
-      <p>To discuss the cost of a room, call <Fact fact={site.phone} />, or <a href="/request-a-callback/">ask us to call you back</a>. We can explain what Housing Benefit may cover and what is available.</p>
+      <h2 id="costs-h">What you pay</h2>
+      <p>The service charge is £25 a week. There is no rent or deposit to pay. For questions about costs, call <Fact fact={site.phone} />.</p>
     </div>
   </Section>
 
   <Section labelledby="next-h" tone="sand">
-    <div class="sec__head"><h2 id="next-h">After you contact us</h2></div>
+    <div class="sec__head"><h2 id="next-h">How does it work?</h2></div>
     <ol class="steps">
       {steps.map((s, i) => (
         <li class="steps__item">
@@ -83,12 +87,11 @@ const steps = [
       <div>
         <h2 id="faq-h">Questions people ask</h2>
         <div class="button-row" style="margin-top:1.5rem">
-          <a class="button" href="/request-a-callback/">Request a callback <Icon name="arrow" size={20} /></a>
+          <a class="button" href={site.phone.href}>Call {site.phone.value} <Icon name="arrow" size={20} /></a>
         </div>
-        <p style="margin-top:1rem">Or call <Fact fact={site.phone} />.</p>
       </div>
       <div>
-        <Faq items={[{ q: 'Who can apply?', a: 'Our referral policy covers adults aged 18 and over in Birmingham. We assess each person’s circumstances.' }, { q: 'Can I see a room first?', a: 'Ask the Housing Team about arranging a visit. You can also browse example rooms on Our homes.' }, { q: 'How long can I stay?', a: 'Your agreement sets out the conditions of your stay. Your support worker can help you plan your next move.' }, { q: 'Can I bring my belongings?', a: 'Check with the Housing Team before you move so you know what is provided and what will fit.' }]} />
+        <Faq items={[{ q: 'Who can apply?', a: 'Our referral policy covers adults aged 18 and over in Birmingham. You must already be claiming Universal Credit.' }, { q: 'Can I see a room first?', a: 'Ask the Housing Team about arranging a visit. You can also browse example rooms on Our homes.' }, { q: 'How long can I stay?', a: 'Your agreement sets out the conditions of your stay.' }, { q: 'Can I bring my belongings?', a: 'Check with the Housing Team before you move so you know what is provided and what will fit.' }]} />
       </div>
     </div>
   </Section>

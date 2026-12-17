@@ -22,3 +22,10 @@ pnpm install
 ## Properties
 
 Each home is a folder in `src/content/properties/` with a `details.md` file and its photos. To add or change a home or its photos, follow `docs/adding-properties.md`. Add photos with `pnpm add-photos <folder> <photo...>`, which strips their location data.
+
+## Weekly room availability
+
+IT admin updates `vacancies` in `src/data/site.ts` each week. Replace `null` with
+`{ checked: 'YYYY-MM-DD', update: 'Verified public summary' }` using the date
+you checked availability. Omit addresses and unpublished listings. Use `null`
+for call-only enquiries without a date. Review Our homes in the private preview.

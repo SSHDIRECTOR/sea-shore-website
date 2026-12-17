@@ -57,7 +57,6 @@
   object-position: 50% 55%;
   transition: opacity var(--settle) var(--ease);
 }
-.street-photos img:first-child { transform: scaleX(-1); }
 .street-photos img[aria-hidden="true"] { opacity: 0; }
 .street-photos::after {
   content: '';

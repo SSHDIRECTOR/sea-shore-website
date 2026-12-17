@@ -1,21 +1,20 @@
 import { areaNames } from './areas';
-// Single source for public contact facts. Every value here is a PLACEHOLDER
-// until the service owner verifies it (docs/decisions.md D-01, D-02).
-// `placeholder: true` makes components render it in the visible "to confirm" style,
-// and tests/placeholders.test.ts lists what still needs replacing.
-
+// Verified contacts include their link destinations.
 export type Fact = { value: string; placeholder: boolean; handbook?: string; href?: string };
 
 export const site = {
   name: { value: 'Sea Shore Housing', placeholder: false }, // D-01: owner's choice 8 Dec 2026, spaced as in the logo and policies from 9 Dec 2026
-  phone: { value: 'Phone number to confirm', handbook: '07572 007584', placeholder: true, href: undefined },
+  phone: { value: '0121 798 3198', href: 'tel:01217983198', placeholder: false },
   hours: { value: 'Opening hours to confirm', placeholder: true },
-  email: { value: 'Email address to confirm', handbook: 'info@seashorehousing.co.uk', placeholder: true, href: undefined },
-  urgent: { value: 'Emergency repairs number to confirm', handbook: '07771 118787', placeholder: true },
+  email: { value: 'tenants@seashorehousing.co.uk', href: 'mailto:tenants@seashorehousing.co.uk', placeholder: false },
+  urgent: { value: '07309 246744', href: 'tel:07309246744', placeholder: false },
   textRelay: { value: 'Accessible alternative contact to confirm', placeholder: true },
   area: { value: 'Birmingham: ' + areaNames, placeholder: false }, // confirmed by owner 9 Dec 2026
   legalEntity: { value: 'Legal entity and company number to confirm', placeholder: true }, // D-05
 } satisfies Record<string, Fact>;
+
+// Replace null with a verified weekly update. See README.
+export const vacancies: { checked: string; update: string } | null = null;
 
 export const nav = [
   { href: '/find-housing/', label: 'Find housing' },

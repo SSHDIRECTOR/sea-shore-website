@@ -73,7 +73,7 @@ const preview = import.meta.env.PUBLIC_PREVIEW !== '0';
                 <ul>
                   <li><a href="/residents/#repairs">Report a repair</a></li>
                   <li><a href="/residents/#complaints">Make a complaint</a></li>
-                  <li><a href="/request-a-callback/">Request a callback</a></li>
+                  <li><a href={site.phone.href}>Call {site.phone.value}</a></li>
                 </ul>
               </nav>
             </details>

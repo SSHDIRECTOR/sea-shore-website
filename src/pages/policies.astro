@@ -22,6 +22,7 @@ const groups = (Object.keys(policyGroups) as (keyof typeof policyGroups)[]).map(
     lede="Open a summary or download the full policy as a PDF. Ask us if you need one in large print, another language or another format."
   />
 
+  <p class="wrap">The PDFs list old contact details. Use our <a href="/contact/">current numbers</a> and check <a href="/find-housing/">who can apply and what you pay</a> before applying.</p>
   <nav class="wrap topic-links" aria-label="Policy categories">
     {groups.map(group => <a href={`#docs-${group.key}`}>{group.label}</a>)}
   </nav>
@@ -50,7 +51,7 @@ const groups = (Object.keys(policyGroups) as (keyof typeof policyGroups)[]).map(
   <Section labelledby="formats-h">
     <div class="sec__head">
       <h2 id="formats-h">Need a document in another format?</h2>
-      <p>We can provide any of these documents in large print, another language or another accessible format. <a href="/contact/">Contact us</a> or <a href="/request-a-callback/">ask us to call you back</a>.</p>
+      <p><a href="/contact/">Contact us</a> to ask about other formats.</p>
     </div>
   </Section>
 </Base>
