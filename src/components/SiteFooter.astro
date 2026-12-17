@@ -21,7 +21,7 @@ const year = new Date().getUTCFullYear();
             <Logo id="footer-logo" />
           </a>
           <p>Supported housing in Birmingham</p>
-          <a class="footer-contact" href="/contact/">Contact the Housing Team</a>
+          <a class="footer-contact" href={site.phone.href}>Call {site.phone.value}</a>
         </div>
         {footerSections.map(({ title, links }) => (
           <nav aria-label={title}>

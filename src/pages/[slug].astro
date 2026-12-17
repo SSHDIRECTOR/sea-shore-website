@@ -9,7 +9,7 @@ import PageHead from '../components/PageHead.astro';
 
 export function getStaticPaths() {
   const pages = [
-    { slug: 'support', title: 'Support', description: 'What support Sea Shore Housing offers residents, such as help with budgeting, managing a tenancy and wellbeing.', note: 'What support is offered (for example budgeting and tenancy support), how often and by whom.' },
+    { slug: 'support', title: 'Support', description: 'Help with moving paperwork, benefits and repairs.', note: 'What support is offered (for example budgeting and tenancy support), how often and by whom.' },
     { slug: 'about', title: 'About us', description: 'About Sea Shore Housing, a supported housing provider for adults in Birmingham.', note: 'Who Sea Shore is, the legal entity, and any accreditation once verified.' },
     { slug: 'faqs', title: 'Questions and answers', description: 'Answers to common questions about Sea Shore Housing: who can apply, costs and Housing Benefit, viewing a room and the support you get.', note: 'Questions staff are asked most often, with answers signed off by the service lead.' },
     { slug: 'privacy', title: 'Privacy notice', description: 'How Sea Shore Housing collects, uses and protects your personal information, and your rights.', note: 'Controller, purposes, lawful basis, retention and rights. Written and approved by the privacy lead (D-05, D-06).' },
@@ -23,7 +23,7 @@ const photo = slug === 'about' ? lounge : slug === 'support' ? kitchen : undefin
 const questions = [
   { q: 'How do I find housing?', href: '/find-housing/', link: 'Check who we help and what it costs' },
   { q: 'Can I refer someone?', href: '/refer-someone/', link: 'Read the referral steps' },
-  { q: 'Where can I see the rooms?', href: '/accommodation/', link: 'Explore our homes' },
+  { q: 'Where can I see the rooms?', href: '/accommodation/', link: 'See more example rooms' },
   { q: 'How do I report a repair?', href: '/residents/#repairs', link: 'Get help with a repair' },
   { q: 'How do I make a complaint?', href: '/residents/#complaints', link: 'Find the complaints procedure' },
 ];
@@ -49,19 +49,18 @@ const questions = [
         )}
         {slug === 'support' && (
           <div class="tour" data-fx="feature-tour">
-            <h2>Day-to-day support</h2>
-            <p>Your support worker can help you plan for living more independently. What you work on together depends on your circumstances.</p>
-            <details><summary>Managing money</summary><p>Talk through rent, bills and food costs, or bring a benefits letter you need help understanding.</p></details>
-            <details><summary>Looking after a home</summary><p>Ask about practical skills such as shopping, cooking and keeping your home clean.</p></details>
-            <details><summary>Moving on</summary><p>Discuss where you would like to live next, what is available and what you need for housing applications.</p></details>
+            <h2>Help with your move</h2>
+            <p>Many tenants speak other languages. Tell us which parts of the paperwork you need help understanding.</p>
+            <details><summary>Moving in</summary><p>We arrange viewings and move-ins and help you understand how to end an old tenancy.</p></details>
+            <details><summary>Benefits</summary><p>We can help you sort out Universal Credit and Housing Benefit paperwork when you move.</p></details>
+            <details><summary>Repairs</summary><p>We handle repairs. <a href="/residents/#repairs">Report a repair</a>.</p></details>
             <output class="visually-hidden"></output>
-            <p><a href="/documents/customer-handbook.pdf">Read the customer handbook (PDF)</a></p>
           </div>
         )}
         {slug === 'about' && (
           <div class="story">
             <h2>Supported living in Birmingham</h2>
-            <p>Sea Shore Housing provides shared accommodation and support for adults in Birmingham. Our team helps residents plan for greater independence.</p>
+            <p>Sea Shore Housing provides clean, fully furnished rooms in shared supported houses across Birmingham. We arrange viewings, move-ins and repairs. We help people understand the paperwork involved in moving.</p>
             <p>Our <a href="/policies/">policies and procedures</a> explain how we assess referrals, keep residents safe and handle complaints.</p>
           </div>
         )}
@@ -79,7 +78,7 @@ const questions = [
           <p class="ph-block">The final cookie and storage review is pending.</p>
           <p><a href="/privacy/">Privacy notice</a></p>
         </section>}
-        {photo && <p><a href="/accommodation/">Explore our homes</a></p>}
+        {photo && <p><a href="/accommodation/">See more example rooms</a></p>}
         <a href="/contact/">Contact Sea Shore Housing</a>
       </div>
       {photo && <Picture src={photo} alt={slug === 'about' ? 'A shared lounge' : 'A shared kitchen'} widths={[480, 900, 1200]} sizes="(min-width: 56rem) 45vw, 92vw" formats={['avif', 'webp']} />}

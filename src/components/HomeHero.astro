@@ -1,16 +1,14 @@
 ---
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
-import street from '../assets/terrace-chris-johnson.jpg';
 import lounge from '../assets/rooms/lounge-2.jpg';
 import room from '../assets/rooms/bedroom-4.jpg';
 import kitchen from '../assets/rooms/kitchen.jpg';
 
 const photographs = [
-  { src: street, caption: 'Terraced houses', alt: 'Sunlight on a row of red brick terraces on a tree-lined street.' },
-  { src: room, caption: 'Bedroom', alt: 'A Sea Shore bedroom with a mustard throw on the bed.' },
-  { src: kitchen, caption: 'Shared kitchen', alt: 'A Sea Shore kitchen with black cabinets and wooden worktops.' },
-  { src: lounge, caption: 'Shared lounge', alt: 'A Sea Shore living room with two sofas and garden doors.' },
+  { src: room, caption: 'Bedroom', alt: 'An example bedroom with a mustard throw on the bed.' },
+  { src: kitchen, caption: 'Shared kitchen', alt: 'An example kitchen with black cabinets and wooden worktops.' },
+  { src: lounge, caption: 'Shared lounge', alt: 'An example living room with two sofas and garden doors.' },
 ];
 ---
 <section class="street" aria-labelledby="hero-h" aria-roledescription="carousel">
@@ -24,8 +22,8 @@ const photographs = [
   <div class="wrap">
     <div class="welcome">
       <h1 id="hero-h">Supported housing<br />in Birmingham<span>.</span></h1>
-      <p>We provide shared homes for adults who need support to live independently.</p>
-      <a href="/accommodation/" class="button">Explore our homes <Icon name="arrow" size={22} /></a>
+      <p>We offer clean, fully furnished rooms in shared supported houses. Photos show examples.</p>
+      <a href="/find-housing/#next-h" class="button">How does it work? <Icon name="arrow" size={22} /></a>
     </div>
     <div class="street-controls" hidden>
       <button aria-label="Previous photograph" type="button"><Icon name="arrow" size={22} /></button>
