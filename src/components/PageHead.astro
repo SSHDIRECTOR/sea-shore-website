@@ -1,5 +1,6 @@
 ---
 
+import Skyline from './Skyline.astro';
 interface Props { title: string; lede?: string; /** A level between Home and this page. */ parent?: { href: string; label: string } }
 const { title, lede, parent } = Astro.props;
 ---
@@ -10,5 +11,6 @@ const { title, lede, parent } = Astro.props;
       <h1>{title}</h1>
       {lede && <p class="lede">{lede}</p>}
     </div>
+    <Skyline />
   </div>
 </header>

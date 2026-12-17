@@ -1,44 +1,51 @@
 ---
 import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Fact from '../components/Fact.astro';
 import Icon from '../components/Icon.astro';
+import Skyline from '../components/Skyline.astro';
 import HomeHero from '../components/HomeHero.astro';
 import RoomGallery from '../components/RoomGallery.astro';
 import Section from '../components/Section.astro';
-import { site } from '../data/site';
 import kitchen2 from '../assets/rooms/kitchen-2.jpg';
 
 const routes = [
-  { href: '/find-housing/', title: 'Find housing', text: 'Who we help, costs and how to apply' },
-  { href: '/refer-someone/', title: 'Refer someone', text: 'Guidance for professionals' },
-  { href: '/residents/', title: 'I live here', text: 'Repairs, urgent help and complaints' },
+  { href: '/find-housing/', title: 'I need housing', icon: 'home' },
+  { href: '/refer-someone/', title: 'I want to refer someone', icon: 'people' },
+  { href: '/residents/', title: 'I live in a Sea Shore home', icon: 'key' },
 ] as const;
 ---
 <Base title="Supported housing" description="Sea Shore Housing provides supported housing for adults in Birmingham. Find out if we can help, refer someone you support, or get help if you live with us.">
   <HomeHero />
 
-  <div class="wrap home-index">
-    <nav class="choices" aria-label="Choose what you need">
+  <section class="wrap directory" aria-labelledby="help-start">
+    <div>
+      <h2 id="help-start">How can we help?</h2>
+      <Skyline />
+    </div>
+    <nav aria-label="Choose what you need">
       {routes.map(route => (
         <a href={route.href}>
-          <strong>{route.title} <Icon name="arrow" /></strong>
-          <span>{route.text}</span>
+          <Icon name={route.icon} size={32} />
+          {route.title}
+          <Icon name="arrow" size={26} />
         </a>
       ))}
     </nav>
-    <section aria-labelledby="homes-h">
-      <h2 class="visually-hidden" id="homes-h">Inside our homes</h2>
-      <RoomGallery />
-      <p class="gallery-credit">Photographed in Sea Shore homes. <a href="/accommodation/#areas-h">See our areas in Birmingham</a>.</p>
-    </section>
-  </div>
+  </section>
+
+  <section class="wrap visit" aria-labelledby="homes-h">
+    <div class="visit-copy">
+      <h2 id="homes-h">Inside our homes</h2>
+      <a class="text-link" href="/accommodation/#areas-h"><Icon name="pin" size={21} /> Where we have homes</a>
+    </div>
+    <RoomGallery />
+  </section>
 
   <Section labelledby="help-h" tone="sand">
     <div class="index-split">
       <div>
         <h2 id="help-h">Help with your home</h2>
-        <p>Already living with us? Go straight to the help you need.</p>
+        <p>Find out who to contact about your tenancy or a problem at home.</p>
       </div>
       <ul class="link-index">
         <li class="link-index--urgent"><a href="/residents/#urgent"><Icon name="alert" /> Urgent help <Icon name="arrow" class="link-index__arrow" /></a></li>
@@ -50,11 +57,11 @@ const routes = [
   </Section>
 
   <Section labelledby="support-h">
-    <div class="split-photo">
+    <div class="split-photo support-photo">
       <div>
         <h2 id="support-h">Living with support</h2>
-        <p>Ask us about the support available in our Birmingham homes.</p>
-        <a class="text-link" href="/support/">Explore support <Icon name="arrow" size={18} /></a>
+        <p>Your support worker can help you understand a benefits letter, talk through your rent or plan your next move.</p>
+        <a class="text-link" href="/support/">See how support works <Icon name="arrow" size={18} /></a>
       </div>
       <figure class="split-photo__fig">
         <div class="frame frame--deep">
@@ -63,11 +70,5 @@ const routes = [
         <figcaption class="fig">A shared kitchen</figcaption>
       </figure>
     </div>
-  </Section>
-
-  <Section labelledby="talk-h" tone="sand">
-    <h2 id="talk-h">Talk to us about housing</h2>
-    <p>Call <Fact fact={site.phone} /> or tell us a safe time to contact you.</p>
-    <a class="button" href="/request-a-callback/">Request a callback</a>
   </Section>
 </Base>

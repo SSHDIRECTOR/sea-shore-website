@@ -7,7 +7,7 @@ import ContactRoutes from '../components/ContactRoutes.astro';
 import { site } from '../data/site';
 ---
 <Base title="I live here: repairs, help and complaints" description="Already living with Sea Shore Housing? Get urgent help, report a repair, raise a safeguarding concern or make a complaint.">
-  <PageHead title="I live here" lede="Get a repair, urgent help, or make a complaint." />
+  <PageHead title="I live here" lede="Report a repair, get urgent help or make a complaint." />
 
   <nav class="wrap topic-links" aria-label="Help for residents">
     <a href="#urgent">Urgent help</a>
@@ -18,18 +18,18 @@ import { site } from '../data/site';
 
   <section class="band">
     <div class="wrap split split--wide-left" style="align-items:start">
-      <div>
+      <div class="resident-guide">
         <h2 id="urgent">Urgent help</h2>
         <div class="urgent" style="margin-top:0"><p><strong>If someone is in immediate danger, call <a href="tel:999">999</a>.</strong></p><p>For emergency repairs out of hours, call <Fact fact={site.urgent} /></p></div>
 
-        <h2 id="repairs" style="margin-top:2.5rem">Report a repair</h2>
+        <h2 id="repairs">Report a repair</h2>
         <p>Tell the Housing Team what needs repairing, where it is and whether anyone is at risk. Report emergency repairs immediately.</p>
         <p><a href="/documents/customer-handbook.pdf#page=12">Find the out-of-hours repairs number in the customer handbook (PDF)</a></p>
 
-        <h2 id="safeguarding" style="margin-top:2.5rem">Worried about someone’s safety</h2>
+        <h2 id="safeguarding">Worried about someone’s safety</h2>
         <p>Speak to your support worker or the Housing Team. The <a href="/documents/customer-handbook.pdf#page=12">customer handbook (PDF)</a> also lists Birmingham Adult Social Care’s safeguarding contacts.</p>
 
-        <h2 id="complaints" style="margin-top:2.5rem">Make a complaint</h2>
+        <h2 id="complaints">Make a complaint</h2>
         <p>You can complain by phone, email, in writing or in person. Ask a member of staff or an independent advice service if you need help putting it in writing.</p>
         <p>Read our <a href="/documents/complaints-policy-and-procedure.pdf" download>complaints policy and procedure (PDF)</a>, the <a href="/documents/customer-handbook.pdf" download>customer handbook (PDF)</a> and our other <a href="/policies/">policies and procedures</a>.</p>
       </div>

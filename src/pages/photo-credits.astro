@@ -1,7 +1,4 @@
 ---
-// Photo credits. Every photo on the site is Sea Shore Housing's own photo of one
-// of its homes. The list of homes comes from src/content/properties, so it only
-// names homes that are published (drafts too in `pnpm dev`).
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Section from '../components/Section.astro';
@@ -12,22 +9,22 @@ const credits = (h: (typeof homes)[number]) => [...new Set(h.data.photos.map((p)
 ---
 <Base
   title="Photo credits"
-  description="Every photo on the Sea Shore Housing website is a real photo of one of our homes in Birmingham, taken by Sea Shore Housing."
+  description="Photo credits for the street scene and Sea Shore Housing interiors."
   noindex
 >
   <PageHead
     title="Photo credits"
-    lede="Every photo on this website is a real photo of one of our homes, taken by Sea Shore Housing. None are stock photos."
+    lede="Sea Shore Housing took the room photographs in our Birmingham homes."
   />
 
   <Section labelledby="how-h">
     <div class="sec__head">
-      <h2 id="how-h">Rooms only, nothing that identifies a home</h2>
+      <h2 id="how-h">How we protect residents’ privacy</h2>
     </div>
     <ul class="ruled-list">
       <li>We photograph rooms when they are empty and ready for someone to move in.</li>
       <li>Photos never show residents or their belongings.</li>
-      <li>We leave out street views and views of neighbouring homes, and crop photos where a window shows them.</li>
+      <li>We crop out views through windows that could identify a resident’s home.</li>
       <li>We remove location data from every photo before it goes on the website, and we never publish addresses.</li>
     </ul>
   </Section>
@@ -47,6 +44,7 @@ const credits = (h: (typeof homes)[number]) => [...new Set(h.data.photos.map((p)
         </tbody>
       </table>
     </div>
+    <p>The opening street photograph shows a London terrace. It is illustrative and does not show a Sea Shore property. Photo by <a href="https://unsplash.com/photos/red-brick-townhouses-in-london-xdd2lZsuExU">Chris Johnson on Unsplash</a>, displayed in reverse for the page layout.</p>
     <p>If you think a photo shows something it should not, <a href="/contact/">tell us</a> and we will take it down.</p>
   </Section>
 </Base>

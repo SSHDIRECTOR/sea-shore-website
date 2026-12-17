@@ -69,7 +69,7 @@ try {
       await block.locator('summary').nth(1).click()
       assert.equal(await block.locator('details[open]').count(), 2)
       assert.match(await block.locator('output').textContent(), /expanded/)
-      await page.click('.footer-legal button')
+      await page.click('.footer-utility button')
       assert.equal(await page.locator('h1:focus').count(), 1)
     }
     await go('request-a-callback/')

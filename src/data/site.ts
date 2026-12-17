@@ -25,13 +25,33 @@ export const nav = [
   { href: '/contact/', label: 'Contact' },
 ];
 
-export const footerLinks = [
-  { href: '/support/', label: 'Support' },
-  { href: '/about/', label: 'About us' },
-  { href: '/faqs/', label: 'Questions and answers' },
-  { href: '/policies/', label: 'Policies and procedures' },
+export const footerSections = [
+  {
+    title: 'Housing',
+    links: [
+      { href: '/find-housing/', label: 'Find housing' },
+      { href: '/accommodation/', label: 'Our homes' },
+      { href: '/refer-someone/', label: 'Refer someone' },
+      { href: '/faqs/', label: 'FAQs' },
+      { href: '/about/', label: 'About us' },
+    ],
+  },
+  {
+    title: 'For residents',
+    links: [
+      { href: '/residents/#urgent', label: 'Urgent help' },
+      { href: '/residents/#repairs', label: 'Report a repair' },
+      { href: '/support/', label: 'Support at home' },
+      { href: '/residents/#safeguarding', label: 'Safeguarding' },
+      { href: '/residents/#complaints', label: 'Make a complaint' },
+    ],
+  },
+];
+
+export const footerLegalLinks = [
+  { href: '/policies/', label: 'Policies' },
   { href: '/privacy/', label: 'Privacy notice' },
-  { href: '/accessibility/', label: 'Accessibility statement' },
+  { href: '/accessibility/', label: 'Accessibility' },
   { href: '/cookies/', label: 'Cookies' },
   { href: '/photo-credits/', label: 'Photo credits' },
 ];

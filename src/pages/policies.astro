@@ -19,7 +19,7 @@ const groups = (Object.keys(policyGroups) as (keyof typeof policyGroups)[]).map(
 >
   <PageHead
     title="Policies and procedures"
-    lede="Read or download how we run our homes and services. Each document opens as a PDF. Ask us if you need one in large print, another language or another format."
+    lede="Open a summary or download the full policy as a PDF. Ask us if you need one in large print, another language or another format."
   />
 
   <nav class="wrap topic-links" aria-label="Policy categories">
@@ -38,7 +38,7 @@ const groups = (Object.keys(policyGroups) as (keyof typeof policyGroups)[]).map(
               <p>{d.summary}</p>
             </details>
             <a href={`/documents/${d.file}`} download aria-label={`Download ${d.title}, PDF, ${d.pages} pages, ${d.kb} KB`}>
-              <Icon name="download" size={19} /> PDF · {d.pages} pages · {d.kb} KB
+              <Icon name="download" size={19} /> PDF ({d.pages} pages, {d.kb} KB)
             </a>
           </article>
         ))}

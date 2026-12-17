@@ -1,56 +1,61 @@
 ---
+import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
+import street from '../assets/terrace-chris-johnson.jpg';
+import lounge from '../assets/rooms/lounge-2.jpg';
+import room from '../assets/rooms/bedroom-4.jpg';
+import kitchen from '../assets/rooms/kitchen.jpg';
 
+const photographs = [
+  { src: street, caption: 'Terraced houses', alt: 'Sunlight on a row of red brick terraces on a tree-lined street.' },
+  { src: room, caption: 'Bedroom', alt: 'A Sea Shore bedroom with a mustard throw on the bed.' },
+  { src: kitchen, caption: 'Shared kitchen', alt: 'A Sea Shore kitchen with black cabinets and wooden worktops.' },
+  { src: lounge, caption: 'Shared lounge', alt: 'A Sea Shore living room with two sofas and garden doors.' },
+];
 ---
-<section class="tide" aria-labelledby="hero-h">
-  <div class="ocean" inert aria-hidden="true"><div id="seascape"></div></div>
-  <div class="wrap tide-copy">
-    <h1 id="hero-h">A place to<br />call <em>home.</em></h1>
-    <p>Supported housing in Birmingham</p>
-    <a href="/accommodation/" class="button">Explore our homes <Icon name="arrow" /></a>
+<section class="street" aria-labelledby="hero-h" aria-roledescription="carousel">
+  <div class="street-photos">
+    {photographs.map(({ src, caption, alt }, index) => (
+      <Image src={src} alt={alt} data-caption={caption} aria-hidden={index !== 0}
+        format="webp" quality={84} widths={[640, 960, 1440, 1920, 2400]} sizes="100vw"
+        loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : 'low'} />
+    ))}
   </div>
-  <button type="button" class="motion" hidden>Pause motion</button>
+  <div class="wrap">
+    <div class="welcome">
+      <h1 id="hero-h">Supported housing<br />in Birmingham<span>.</span></h1>
+      <p>We provide shared homes for adults who need support to live independently.</p>
+      <a href="/accommodation/" class="button">Explore our homes <Icon name="arrow" size={22} /></a>
+    </div>
+    <div class="street-controls" hidden>
+      <button aria-label="Previous photograph" type="button"><Icon name="arrow" size={22} /></button>
+      <span class="slide-count" aria-live="polite"></span>
+      <button aria-label="Next photograph" type="button"><Icon name="arrow" size={22} /></button>
+    </div>
+  </div>
+  <svg class="tide-line" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="var(--cyan)" d="M0 76C375 156 812 45 1060 39Q1290 25 1440 2V110H0Z"/>
+    <path fill="var(--paper)" d="M0 45C420 171 950 23 1440 48V111H0Z"/>
+  </svg>
 </section>
-<script is:inline type="module">
-  const host = document.querySelector('#seascape');
-  const control = document.querySelector('.motion');
-  const preference = matchMedia('(prefers-reduced-motion: reduce)');
-  let player;
-  let paused = false;
 
-  function displayMotion() {
-    player.play(!paused);
-    control.toggleAttribute('data-paused', paused);
-    control.textContent = paused ? 'Play motion' : 'Pause motion';
+<script>
+  const controls = document.querySelector<HTMLElement>('.street-controls')!;
+  const images = Array.from(document.querySelectorAll<HTMLImageElement>('.street-photos img'));
+  const count = controls.querySelector('.slide-count')!;
+  const previous = controls.querySelector<HTMLButtonElement>('button:first-child')!;
+  const next = controls.querySelector<HTMLButtonElement>('button:last-child')!;
+  let active = 0;
+
+  function selectPhoto(index: number) {
+    active = (index + images.length) % images.length;
+    images.forEach((image, i) => image.setAttribute('aria-hidden', String(i !== active)));
+    count.textContent = String(active + 1).padStart(2, '0') + ' / ' + String(images.length).padStart(2, '0');
+    count.setAttribute('aria-label', images[active].dataset.caption + ', ' + (active + 1) + ' of ' + images.length);
   }
 
-  async function start() {
-    if (preference.matches || navigator.connection?.saveData) return;
-    try {
-      const {mount} = await import('/forma/sea-shore.mjs');
-      if (preference.matches || player) return;
-      player = mount(host, { at: 1.3 });
-      player.stage.style.cssText = 'height:100%;aspect-ratio:auto';
-      player.stage.querySelector('.access').style.display = 'none';
-      player.refresh();
-      host.classList.add('loaded');
-      control.hidden = false;
-      control.onclick = () => {
-        paused = !paused;
-        displayMotion();
-      };
-    } catch {
-      host.hidden = true;
-      control.hidden = true;
-    }
-  }
-  preference.addEventListener('change', () => {
-    if (preference.matches) {
-      player?.destroy();
-      player = undefined;
-      control.hidden = true;
-      host.classList.remove('loaded');
-    } else start();
-  });
-  start();
+  previous.onclick = () => selectPhoto(active - 1);
+  next.onclick = () => selectPhoto(active + 1);
+  selectPhoto(0);
+  controls.hidden = false;
 </script>

@@ -43,10 +43,11 @@ if (returnButton) {
   });
 }
 
-// FORMA echo-tap. Anchor the pulse at the actual click or keyboard centre.
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+// FORMA Echo Tap gives feedback at the point of contact.
+if (typeof Element.prototype.animate === "function") {
   for (const button of document.querySelectorAll<HTMLElement>('.button, .gallery-controls button')) {
     button.addEventListener('click', event => {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const bounds = button.getBoundingClientRect();
       const ring = document.createElement('span');
       ring.setAttribute('aria-hidden', 'true');

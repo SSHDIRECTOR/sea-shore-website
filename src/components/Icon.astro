@@ -4,14 +4,14 @@
 // Names stay local so pages don't depend on the library's naming.
 import {
   House, Users, KeyRound, Phone, MessageCircle, Calendar, Wrench, TriangleExclamationPoint,
-  ShieldCheck, Heart, Clock, MapPin, Check, ArrowRight, Briefcase, Mail, PoundSterling, BedDouble,
+  ShieldCheck, Heart, Clock, MapPin, Check, ArrowRight, ArrowUp, Briefcase, Mail, PoundSterling, BedDouble,
   FileText, Download,
 } from '@lucide/astro';
 
 const map = {
   home: House, people: Users, key: KeyRound, phone: Phone, chat: MessageCircle, calendar: Calendar,
   wrench: Wrench, alert: TriangleExclamationPoint, shield: ShieldCheck, heart: Heart, clock: Clock,
-  pin: MapPin, check: Check, arrow: ArrowRight, briefcase: Briefcase, mail: Mail, pound: PoundSterling, bed: BedDouble,
+  pin: MapPin, check: Check, arrow: ArrowRight, up: ArrowUp, briefcase: Briefcase, mail: Mail, pound: PoundSterling, bed: BedDouble,
   file: FileText, download: Download,
 } as const;
 export type IconName = keyof typeof map;

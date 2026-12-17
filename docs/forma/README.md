@@ -1,4 +1,6 @@
 # Sea Shore Housing × FORMA
+> **Photography redesign** — The register below documents the previous wave design. See [the current design](../../DESIGN.md) for the street photograph, Birmingham skyline and room gallery. The new site retains the Calm timing tokens, Essentials interactions and room viewer.
+
 
 [Implementation register](register.csv) · [Catalogue](catalogue.csv) · [Page plan](pages.csv) · [Editable Composer scene](sea-shore.json)
 
