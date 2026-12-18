@@ -1,5 +1,5 @@
 ---
-import Fact from './Fact.astro';
+import CopyContact from './CopyContact.astro';
 import Icon from './Icon.astro';
 import { site } from '../data/site';
 interface Props { heading?: string; level?: 2 | 3 }
@@ -9,12 +9,13 @@ const id = `contact-${heading.toLowerCase().replace(/[^a-z]+/g, '-')}`;
 <section class="contact-card" aria-labelledby={id}>
   {level === 2 ? <h2 id={id}>{heading}</h2> : <h3 id={id}>{heading}</h3>}
   <dl>
-    <div><dt><Icon name="phone" /> Enquiries, referrals and routine repairs</dt><dd><Fact fact={site.phone} /></dd></div>
-    <div><dt><Icon name="mail" /> Email for current tenants only</dt><dd><Fact fact={site.email} /></dd></div>
+    <div><dt><Icon name="phone" /> Enquiries, referrals and routine repairs</dt><dd><CopyContact fact={site.phone} /></dd></div>
+    <div><dt><Icon name="mail" /> Email for current tenants only</dt><dd><CopyContact fact={site.email} /></dd></div>
   </dl>
   <div class="urgent">
     <strong>Emergency repairs</strong>
-    <p><Fact fact={site.urgent} />. We aim to respond promptly.</p>
+    <p><CopyContact fact={site.urgent} /></p>
+    <p>We aim to respond promptly.</p>
     <p>If someone is in immediate danger, call <a href="tel:999">999</a>.</p>
   </div>
 </section>

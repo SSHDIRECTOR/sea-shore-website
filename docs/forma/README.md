@@ -1,5 +1,24 @@
 # Sea Shore Housing × FORMA
-> **Photography redesign** — The register below documents the previous wave design. See [the current design](../../DESIGN.md) for the street photograph, Birmingham skyline and room gallery. The new site retains the Calm timing tokens, Essentials interactions and room viewer.
+
+## Current room and service pages
+
+The CLI source is [FORMA 1.3.0](https://github.com/SullysStudios/FORMA-Web-assets/tree/d721f3b). The connected MCP catalogue also supplied Wave Edge, Layer Ascent, Chapter Rail and Ribbon Tabs presets. These are local adaptations using the existing Calm timings. No hosted player is required.
+
+| Where | Patterns and adaptations |
+| --- | --- |
+| Homepage | Filmstrip Index selects example interiors. Strip Cascade reveals the selected photo, leaving text and controls in place. Hover Columns expands a room in the desktop gallery. |
+| Room viewer | Tile Fall opens the photo. Cube Turn moves in both directions. Press Bloom and Progress Pill give feedback. |
+| Shared navigation | Tab Indicator follows focus and hover. The mobile drawer staggers its links. Chapter Spy highlights section links. |
+| Find housing and referrals | Milestone Track and Chapter Rail connect the steps. The eligibility and charge summary stays outside the animated sequence. |
+| Our homes | Waypoint Line connects the city centre to the chosen area. The room list shares the hero transition. |
+| Contact and resident help | Copy Check confirms a clipboard write alongside each contact link when supported. |
+| Illustration | Layer Ascent separates the Birmingham skyline layers. Wave Edge, Liquid Divide and Wave Loom inform the SVG lines. |
+
+Run `node scripts/check-gallery.mjs http://127.0.0.1:4321/` against the built site with Playwright Chromium installed. Set `CHROMIUM_PATH` to use a local browser. This checks both motion preferences, keyboard wraparound, rapid input, independent photo selections and focus return.
+
+## Earlier design archive
+
+The historical register refers to earlier designs. The current site uses interior examples only.
 
 
 [Implementation register](register.csv) · [Catalogue](catalogue.csv) · [Page plan](pages.csv) · [Editable Composer scene](sea-shore.json)

@@ -1,5 +1,6 @@
 ---
 // All published homes (drafts too when running `pnpm dev`). Content: src/content/properties.
+import { CigaretteOff, Sparkles, Trash, Volume1 } from '@lucide/astro';
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import Section from '../../components/Section.astro';
@@ -16,10 +17,13 @@ const homes = await getProperties();
 <Base title="Our homes" description="Shared houses run by Sea Shore Housing across Birmingham, with real photos of the rooms. We show the area, never the address.">
   <PageHead title="Our homes" lede="Shared housing in Birmingham. We keep addresses private. Contact us to check availability." />
 
-  <Section labelledby="vacancies-h">
+  <Section labelledby="vacancies-h" class="availability">
+    <div>
     <h2 id="vacancies-h">Room availability</h2>
     {vacancies && <p>{vacancies.update} Last checked <time datetime={vacancies.checked}>{vacancies.checked}</time>.</p>}
-    <p>Call <Fact fact={site.phone} /> to check availability. If we have no room, we will refer you to another housing provider.</p>
+    <p>Call to check availability. If we have no room, we will refer you to another housing provider.</p>
+    </div>
+    <a class="button" href={site.phone.href}><Icon name="phone" size={19} />Call {site.phone.value}</a>
   </Section>
 
   <Section labelledby="homes-h">
@@ -35,9 +39,14 @@ const homes = await getProperties();
       )}
   </Section>
 
-  <Section labelledby="rules-h">
+  <Section labelledby="rules-h" class="rules" tone="navy">
     <h2 id="rules-h">House rules</h2>
-    <p>No smoking. Clean up after yourself, keep shared areas tidy and use the bins provided. Keep noise and music down.</p>
+    <ul>
+      <li><CigaretteOff aria-hidden="true" />No smoking.</li>
+      <li><Sparkles aria-hidden="true" />Clean up after yourself and keep shared areas tidy.</li>
+      <li><Trash aria-hidden="true" />Use the bins provided.</li>
+      <li><Volume1 aria-hidden="true" />Keep noise and music down.</li>
+    </ul>
   </Section>
 
   <Section labelledby="areas-h">

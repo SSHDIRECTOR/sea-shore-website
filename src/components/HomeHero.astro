@@ -21,39 +21,67 @@ const photographs = [
   </div>
   <div class="wrap">
     <div class="welcome">
-      <h1 id="hero-h">Supported housing<br />in Birmingham<span>.</span></h1>
-      <p>We offer clean, fully furnished rooms in shared supported houses. Photos show examples.</p>
+      <h1 id="hero-h">Supported housing<br />in <span>Birmingham</span>.</h1>
+      <p>We offer clean, fully furnished rooms in shared supported houses. The photos are examples.</p>
       <a href="/find-housing/#next-h" class="button">How does it work? <Icon name="arrow" size={22} /></a>
     </div>
     <div class="street-controls" hidden>
       <button aria-label="Previous photograph" type="button"><Icon name="arrow" size={22} /></button>
-      <span class="slide-count" aria-live="polite"></span>
+      <div class="filmstrip">
+        {photographs.map(({ src, caption }) => (
+          <button type="button" data-frame aria-label={`Show example · ${caption}`}>
+            <Image src={src} alt="" width={144} height={104} fit="cover" format="webp" />
+          </button>
+        ))}
+      </div>
+      <span class="slide-count" aria-live="polite" aria-atomic="true"></span>
       <button aria-label="Next photograph" type="button"><Icon name="arrow" size={22} /></button>
     </div>
   </div>
   <svg class="tide-line" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+    {Array.from({ length: 6 }, (_, i) => (
+      <path class="current" fill="none" stroke="var(--foam)" stroke-opacity={.24 + i * .08}
+        d={`M0 ${7+i*8} C400 ${155+i*6} 720 ${77+i*3} 1060 ${10+i*7} Q1210 ${-16+i*6} 1440 ${18+i*2}`} />
+    ))}
     <path fill="var(--cyan)" d="M0 76C375 156 812 45 1060 39Q1290 25 1440 2V110H0Z"/>
     <path fill="var(--paper)" d="M0 45C420 171 950 23 1440 48V111H0Z"/>
   </svg>
 </section>
 
 <script>
-  const controls = document.querySelector<HTMLElement>('.street-controls')!;
-  const images = Array.from(document.querySelectorAll<HTMLImageElement>('.street-photos img'));
-  const count = controls.querySelector('.slide-count')!;
-  const previous = controls.querySelector<HTMLButtonElement>('button:first-child')!;
-  const next = controls.querySelector<HTMLButtonElement>('button:last-child')!;
-  let active = 0;
+  import { revealStrips } from '../scripts/strips';
 
-  function selectPhoto(index: number) {
-    active = (index + images.length) % images.length;
-    images.forEach((image, i) => image.setAttribute('aria-hidden', String(i !== active)));
-    count.textContent = String(active + 1).padStart(2, '0') + ' / ' + String(images.length).padStart(2, '0');
-    count.setAttribute('aria-label', images[active].dataset.caption + ', ' + (active + 1) + ' of ' + images.length);
+  const controls = document.querySelector<HTMLElement>('.street-controls')!;
+  const stage = document.querySelector<HTMLElement>('.street-photos')!;
+  const images = Array.from(stage.querySelectorAll('img'));
+  const count = controls.querySelector('.slide-count')!;
+  const frames = controls.querySelectorAll<HTMLButtonElement>('[data-frame]');
+  const previous = controls.querySelector<HTMLButtonElement>(':scope > button:first-child')!;
+  const next = controls.querySelector<HTMLButtonElement>(':scope > button:last-child')!;
+  let active = 0;
+  let requested = 0;
+
+  async function selectPhoto(index: number, direction: number) {
+    requested = (index + images.length) % images.length;
+    const target = requested;
+    const image = images[target];
+    if (direction) {
+      image.loading = 'eager';
+      try { await image.decode(); } catch { return; }
+      if (requested !== target || active === target) return;
+      revealStrips(stage, images[active], direction);
+    }
+    active = target;
+    images.forEach((item, i) => {
+      item.setAttribute('aria-hidden', String(i !== active));
+      frames[i].setAttribute('aria-pressed', String(i === active));
+    });
+    count.textContent = image.dataset.caption + ' · ' + (active + 1) + ' / ' + images.length;
   }
 
-  previous.onclick = () => selectPhoto(active - 1);
-  next.onclick = () => selectPhoto(active + 1);
-  selectPhoto(0);
+  frames.forEach((frame, i) => frame.onclick = () => selectPhoto(i, Math.sign(i - requested)));
+  previous.onclick = () => selectPhoto(requested - 1, -1);
+  next.onclick = () => selectPhoto(requested + 1, 1);
+  selectPhoto(0, 0);
   controls.hidden = false;
 </script>

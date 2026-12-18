@@ -1,5 +1,6 @@
 ---
 import { Picture } from 'astro:assets';
+import BeforeApplying from '../components/BeforeApplying.astro';
 import Base from '../layouts/Base.astro';
 import Fact from '../components/Fact.astro';
 
@@ -23,11 +24,7 @@ const steps = [
 <Base title="Find housing" description="Looking for supported housing in Birmingham? See who Sea Shore Housing can help, where our homes are, and what happens after you get in touch.">
   <PageHead title="Find housing" lede="See who can apply, what it costs and how to get in touch." />
 
-  <div class="wrap">
-    <p><strong>Applicants must already be claiming Universal Credit.</strong> Other benefits alongside it are fine.</p>
-    <p>Residents pay a £25 weekly service charge. We do not charge residents rent or a deposit.</p>
-    <a class="button" href={site.phone.href}>Call {site.phone.value}</a>
-  </div>
+  <BeforeApplying />
   <nav class="wrap topic-links" aria-label="On this page">
     <a href="#who-h">Who we help</a>
     <a href="#costs-h">Costs and benefits</a>
@@ -70,7 +67,7 @@ const steps = [
     </div>
   </Section>
 
-  <Section labelledby="next-h" tone="sand">
+  <Section labelledby="next-h" tone="sand" class="journey">
     <div class="sec__head"><h2 id="next-h">How does it work?</h2></div>
     <ol class="steps">
       {steps.map((s, i) => (

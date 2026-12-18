@@ -1,4 +1,5 @@
 ---
+import BeforeApplying from '../components/BeforeApplying.astro';
 import Base from '../layouts/Base.astro';
 
 import Icon from '../components/Icon.astro';
@@ -8,11 +9,7 @@ import { site } from '../data/site';
 <Base title="Refer someone" description="For support workers and other professionals: how to refer someone to Sea Shore Housing supported accommodation in Birmingham.">
   <PageHead title="Refer someone" lede="For support workers, probation, local authorities and other professionals." />
 
-  <div class="wrap">
-    <p><strong>Applicants must already be claiming Universal Credit.</strong> Other benefits alongside it are fine.</p>
-    <p>Residents pay a £25 weekly service charge. We do not charge residents rent or a deposit.</p>
-    <a class="button" href={site.phone.href}>Call {site.phone.value}</a>
-  </div>
+  <BeforeApplying />
   <section class="band">
     <div class="wrap split split--wide-left">
       <div>
