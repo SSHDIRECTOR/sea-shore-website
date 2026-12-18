@@ -8,13 +8,13 @@ try {
   for (const [width, reducedMotion] of [[390, 'no-preference'], [1280, 'reduce']]) {
     const page = await browser.newPage({ viewport: { width, height: 820 }, reducedMotion });
     await page.goto(url);
-    const controls = page.locator('.street-controls');
-    await controls.getByRole('button', { name: 'Previous photograph' }).click();
+    await page.getByRole('button', { name: 'Step 3: Rooms' }).click();
+    const controls = page.locator('.room-picker');
     await expect(controls.locator('[aria-pressed=true]')).toHaveAccessibleName(/lounge/i);
-    await controls.locator('[data-frame]').nth(1).click();
+    await controls.getByRole('button', { name: 'Kitchen' }).click();
     await expect(controls.locator('[aria-pressed=true]')).toHaveAccessibleName(/kitchen/i);
-    await expect(page.locator('.street-photos img[aria-hidden=false]')).toHaveCount(1);
-    await expect(page.locator('.strips')).toHaveCount(0);
+    await page.getByRole('link', { name: 'See real photos' }).click();
+    await expect(page.locator('#homes-h')).toBeInViewport();
 
     await page.locator('.enlarge').first().click();
     const viewer = page.getByRole('dialog');
