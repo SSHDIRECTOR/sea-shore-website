@@ -1,4 +1,5 @@
 ---
+import Waterlines from './Waterlines.astro';
 import Fact from './Fact.astro';
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
@@ -56,6 +57,7 @@ const year = new Date().getUTCFullYear();
       )}
     </div>
   </div>
+  {!bare && <Waterlines dark />}
 </footer>
 
 <style>

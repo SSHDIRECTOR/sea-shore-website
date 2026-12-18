@@ -80,7 +80,7 @@ function turn(from: HTMLElement, to: HTMLElement, direction: number, duration: n
 }
 
 // FORMA Press Bloom. Keep the label visible under a translucent cyan pulse.
-for (const button of document.querySelectorAll<HTMLElement>('.room-view button, .street-controls button, .gallery-controls button')) {
+for (const button of document.querySelectorAll<HTMLElement>('.room-view button, .street-controls > button, .gallery-controls button')) {
   button.addEventListener('click', event => {
     if (reduced.matches || !button.animate) return;
     const rect = button.getBoundingClientRect();

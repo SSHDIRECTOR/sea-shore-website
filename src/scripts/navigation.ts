@@ -45,7 +45,7 @@ if (returnButton) {
 
 // FORMA Echo Tap gives feedback at the point of contact.
 if (typeof Element.prototype.animate === "function") {
-  for (const button of document.querySelectorAll<HTMLElement>('.button, .gallery-controls button')) {
+  for (const button of document.querySelectorAll<HTMLElement>('.button')) {
     button.addEventListener('click', event => {
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const bounds = button.getBoundingClientRect();
@@ -59,4 +59,46 @@ if (typeof Element.prototype.animate === "function") {
       animation.onfinish = () => ring.remove();
     });
   }
+}
+
+// FORMA Tab Indicator. The links remain ordinary page links, including
+// aria-current. Return the indicator to this page when the pointer leaves.
+for (const nav of document.querySelectorAll<HTMLElement>('.nav-desktop')) {
+  const current = nav.querySelector<HTMLElement>('[aria-current]');
+  function indicate(target: HTMLElement | null) {
+    nav.style.setProperty('--x', (target?.offsetLeft ?? 0) + 'px');
+    nav.style.setProperty('--w', (target?.offsetWidth ?? 0) + 'px');
+  }
+  for (const link of nav.querySelectorAll('a')) {
+    link.onpointerenter = link.onfocus = () => indicate(link);
+    link.onblur = () => indicate(current);
+  }
+  nav.onpointerleave = () => indicate(nav.querySelector('a:focus-visible') ?? current);
+  new ResizeObserver(() => indicate(current)).observe(nav);
+}
+
+// Chapter Rail. Track the actual position of each step, including after a
+// fragment jump or a change of text size. No scroll interception.
+const milestones = document.querySelectorAll<HTMLElement>('.steps__item, .steps-grid .step');
+if (milestones.length) {
+  const track = () => {
+    const positions = Array.from(milestones, item => item.getBoundingClientRect().top);
+    milestones.forEach((item, i) => item.classList.toggle('reached', positions[i] < innerHeight * .72));
+  };
+  track();
+  addEventListener('scroll', track, { passive: true });
+  addEventListener('resize', track);
+}
+
+// Layer Ascent. Only decorate illustrations and photographs on first sight.
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const arrive = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('arrived');
+      arrive.unobserve(entry.target);
+    }
+  }, { threshold: .12 });
+  document.querySelectorAll('.skyline, .split-photo__fig, .rules ul, .visit .gallery__track')
+    .forEach(item => arrive.observe(item));
 }

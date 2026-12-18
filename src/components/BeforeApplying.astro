@@ -1,0 +1,15 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+---
+<aside class="wrap essentials" aria-label="Before applying">
+  <div>
+    <Icon name="check" />
+    <p><strong>Who can apply</strong>Applicants must already be claiming Universal Credit. Other benefits alongside it are fine.</p>
+  </div>
+  <div>
+    <Icon name="pound" />
+    <p><strong>£25 weekly service charge</strong>Residents pay no rent or deposit.</p>
+  </div>
+  <a class="button" href={site.phone.href}><Icon name="phone" size={19} />Call {site.phone.value}</a>
+</aside>

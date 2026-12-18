@@ -21,6 +21,7 @@ const first = locations[0];
     <div class="plot">
       <svg viewBox="-16 0 372 450" role="img" aria-label="Birmingham district with the city centre and eight service areas. Locations are approximate.">
         <path d={outline} fill="var(--cyan)" fill-opacity=".26" />
+        <line class="sightline" x1={centre.x} y1={centre.y} x2={first.x} y2={first.y} pathLength="1" />
         <g transform={`translate(${centre.x} ${centre.y})`}>
           <circle r="7" fill="currentColor" />
           <text text-anchor="end" x="-10" y="-18">City centre</text>
@@ -28,6 +29,7 @@ const first = locations[0];
         {locations.map(({ name, x, y }) => (
           <g transform={`translate(${x} ${y})`} data-place={name}>
             <circle r="10" fill="transparent" />
+            <circle r="14" class="halo" />
             <circle r="5" class="dot" />
           </g>
         ))}
@@ -58,6 +60,7 @@ const first = locations[0];
     choices[0].setAttribute('aria-pressed', 'true');
     markers[0].classList.add('selected');
     label.hidden = false;
+    const line = atlas.querySelector<SVGLineElement>('.sightline')!;
     let current = 0;
     function select(i: number) {
       if (i === current) return;
@@ -66,6 +69,14 @@ const first = locations[0];
       current = i;
       choices[i].setAttribute('aria-pressed', 'true');
       markers[i].classList.add('selected');
+      // Waypoint Line uses the same projected coordinates as the distance list.
+      const point = markers[i].transform.baseVal.getItem(0).matrix;
+      line.setAttribute('x2', String(point.e));
+      line.setAttribute('y2', String(point.f));
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        line.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 380, easing: 'ease-out' });
+        label.animate([{ opacity: .65, translate: '0 .3rem' }, { opacity: 1, translate: '0 0' }], { duration: 250 });
+      }
       label.querySelector('span')!.textContent = markers[i].dataset.place!;
       label.querySelector('strong')!.textContent = choices[i].querySelector('b')!.textContent!.split(' ')[0];
     }
@@ -99,6 +110,10 @@ const first = locations[0];
   .plot { position: relative; }
   svg { width: 100%; font-size: 16px; font-weight: bold; }
   .atlas:has(:global(button)) [data-place] { cursor: pointer; }
+  .sightline { stroke: var(--blue); stroke-width: 2; stroke-dasharray: 1; pointer-events: none; }
+  .halo { opacity: 0; fill: var(--cyan); pointer-events: none; }
+  .selected .halo { opacity: .32; animation: locate .6s var(--ease); transform-origin: center; transform-box: fill-box; }
+  @keyframes locate { from { scale: 1.8; opacity: 0; } }
   .dot { fill: var(--indigo); transform-box: fill-box; transform-origin: center; transition: transform var(--quick) var(--ease); }
   .selected .dot { fill: var(--cyan); stroke: var(--ink); stroke-width: 1.3; transform: scale(1.65); }
   output { position: absolute; top: 8%; left: 0; color: var(--indigo); font-weight: bold; pointer-events: none; }
