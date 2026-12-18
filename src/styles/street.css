@@ -37,140 +37,7 @@
   .visit .frame:is(:hover,:focus-within) { box-shadow: 0 .4rem 1.3rem var(--shadow); }
 }
 
-.street {
-  position: relative;
-  isolation: isolate;
-  background: var(--deep);
-  color: var(--white);
-}
-.street-photos,
-.street-photos img,
-.street-photos::after {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.street-photos { z-index: -1; overflow: clip; }
-.street-photos img {
-  object-fit: cover;
-  object-position: 50% 55%;
-}
-.street-photos img[aria-hidden="true"] { opacity: 0; }
-.street-photos::after {
-  content: '';
-  background:
-    linear-gradient(90deg, rgb(9 9 46 / .94) 0%, rgb(17 17 62 / .8) 29%, rgb(15 15 56 / .57) 49%, rgb(19 19 56 / .08) 71%, transparent),
-    linear-gradient(to top, rgb(5 6 25 / .65), transparent 42%);
-}
-.street .wrap {
-  position: relative;
-  display: flex;
-  align-items: center;
-  min-height: clamp(34rem, 44vw, 45rem);
-  padding-block: 4.5rem 8rem;
-}
-.welcome h1 {
-  color: var(--white);
-  font-size: clamp(3.55rem, 5.45vw, 5.5rem);
-  font-weight: 580;
-  line-height: 1.05;
-  letter-spacing: -.047em;
-  margin-bottom: 1.55rem;
-}
-.welcome h1 span { color: var(--foam); }
-.welcome p {
-  font-size: clamp(1.125rem, 1.46vw, 1.4rem);
-  line-height: 1.5;
-  max-width: 37ch;
-}
-.welcome .button {
-  margin-top: 2rem;
-  padding: 1.08rem 1.6rem;
-  gap: 1.45rem;
-  color: var(--deep);
-  background: var(--cyan);
-  font-weight: 700;
-}
-.welcome .button:hover { background: var(--foam); }
-.street-controls {
-  display: flex;
-  align-items: center;
-  position: absolute;
-  bottom: clamp(5rem, 6.6vw, 7.5rem);
-  right: 0;
-  font-size: 1rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-.street-controls button {
-  position: relative; overflow: hidden;
-  display: grid;
-  place-items: center;
-  width: 3.1rem;
-  height: 3.1rem;
-  border-radius: 50%;
-  border: 1px solid var(--white);
-  background: rgb(7 8 31 / .32);
-}
-.street-controls button:hover { background: var(--white); color: var(--indigo); }
-.street-controls > button:first-child svg { transform: rotate(180deg); }
-.slide-count { word-spacing: .35rem; text-shadow: 0 1px 4px var(--ink); }
-.tide-line { position: absolute; bottom: -1px; width: 100%; height: clamp(4rem, 7.2vw, 7.5rem); pointer-events: none; }
-.directory {
-  display: grid;
-  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
-  gap: 8vw;
-  align-items: center;
-  padding-block: clamp(2.25rem, 4.2vw, 4.5rem) var(--section);
-  border-bottom: 1px solid var(--rule);
-}
-.directory h2 { margin: 0 0 1.4rem; font-size: clamp(2rem, 3.55vw, 3.6rem); }
 .skyline { width: 100%; }
-.directory nav a {
-  display: flex;
-  align-items: center;
-  gap: clamp(1rem, 1.6vw, 2rem);
-  color: var(--indigo);
-  text-decoration: none;
-  padding: 1.48rem .35rem 1.48rem 0;
-  font-size: clamp(1.28rem, 1.85vw, 1.8rem);
-  font-weight: 575;
-  line-height: 1.25;
-  letter-spacing: -.025em;
-  border-bottom: 1px solid var(--rule);
-}
-.directory nav a:first-child { border-top: 1px solid var(--rule); }
-.directory .icon:first-child { color: var(--cyan); }
-.directory .icon:last-child { margin-left: auto; }
-.directory a:hover { color: var(--blue); }
-.directory a:hover .icon:last-child { transform: translateX(.35rem); }
-@media (max-width: 62rem) {
-  .street-photos::after {
-    background: linear-gradient(90deg, rgb(10 10 48 / .96), rgb(14 14 54 / .69) 57%, rgb(10 10 32 / .12) 87%),
-                linear-gradient(to top, rgb(5 6 25 / .64), transparent 36%);
-  }
-  .street .wrap { min-height: 31rem; padding-block: 4rem 7rem; }
-  .directory { gap: 4vw; }
-  .directory nav a { padding-block: 1.15rem; }
-  .directory .icon:first-child { width: 1.7rem; }
-}
-@media (max-width: 46rem) {
-  .street .wrap { align-items: end; padding-block: 11.5rem 8.6rem; min-height: clamp(36rem, 76svh, 44rem); }
-  .street-photos img { height: 76%; object-position: 50% 60%; }
-  .street-photos::after {
-    background: linear-gradient(0deg, var(--deep) 0%, var(--deep) 24%, rgb(11 11 47 / .73) 52%, rgb(13 13 50 / .08) 81%, transparent);
-  }
-  .welcome h1 { font-size: clamp(1.95rem, 9.15vw, 3.4rem); margin-bottom: 1rem; line-height: 1.1; }
-  .welcome p { font-size: 1.04rem; max-width: 36ch; }
-  .welcome .button { margin-top: 1.4rem; font-size: 1rem; padding: .95rem 1.25rem; }
-  .street-controls { left: 0; right: auto; bottom: 3.2rem; font-size: .9rem; }
-  .tide-line { height: 2.85rem; }
-  .directory { display: flex; flex-direction: column; align-items: stretch; gap: .8rem; position: relative; padding-bottom: 31vw; }
-  .directory h2 { margin-bottom: .5rem; }
-  .directory .skyline { position: absolute; bottom: 0; }
-  .directory nav a { gap: .92rem; font-size: clamp(1.1rem, 4.9vw, 1.36rem); }
-}
 
 @media (min-width: 48.01rem) {
   .support-photo > figure { grid-row: 1; grid-column: 1; }
@@ -179,10 +46,10 @@
 
 /* Carry the gallery press and reveal through to its entry points. */
 @media (prefers-reduced-motion: no-preference) {
-  .street-controls button, .gallery-controls button, .enlarge::after {
+  .gallery-controls button, .enlarge::after {
     transition: scale .18s var(--ease), background-color .24s, color .24s;
   }
-  .street-controls button:active, .gallery-controls button:active, .enlarge:active::after { scale: .94; }
+  .gallery-controls button:active, .enlarge:active::after { scale: .94; }
   @media (hover: hover) {
     .enlarge:hover::after, .enlarge:focus-visible::after { background: var(--cyan); scale: 1.08; }
     .gallery__item .frame img { transition: scale .5s var(--ease); }
@@ -190,40 +57,5 @@
   }
 }
 
-/* Filmstrip Index and Wave Edge */
 .strips { position: absolute; inset: 0; pointer-events: none; }
 .strips img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.street-controls {
-  gap: .75rem;
-  padding: .5rem;
-  border-radius: 1.2rem;
-  border: 1px solid #ffffff47;
-  background: rgb(8 12 46 / .76);
-  backdrop-filter: blur(12px);
-}
-.street-controls > button { width: 2.75rem; height: 2.75rem; border-color: #ffffff69; }
-.filmstrip { display: flex; gap: .45rem; }
-.filmstrip button {
-  width: clamp(3.2rem, 5vw, 4.6rem); height: clamp(2.8rem, 4vw, 3.6rem);
-  border: 2px solid transparent; border-radius: .65rem;
-}
-.filmstrip img { width: 100%; height: 100%; object-fit: cover; opacity: .72; transition: opacity var(--quick); }
-.filmstrip button:is(:hover, [aria-pressed=true]) { border-color: var(--foam); }
-.filmstrip button:is(:hover, [aria-pressed=true]) img { opacity: 1; }
-.slide-count {
-  position: absolute; bottom: calc(100% + .6rem); right: .5rem;
-  word-spacing: normal; background: rgb(8 12 46 / .82); border-radius: 2rem;
-  padding: .32rem .85rem; font-size: .9rem; font-weight: 550;
-}
-@media (min-width: 46.01rem) and (max-width: 66rem) {
-  .street .wrap { padding-bottom: 10rem; }
-  .street-controls { bottom: 4.5rem; }
-}
-@media (max-width: 46rem) {
-
-  .street-controls { bottom: 3.25rem; gap: .55rem; padding: .35rem; }
-  .street-controls .slide-count { clip-path: inset(50%); }
-  .filmstrip { gap: .32rem; }
-  .filmstrip button { width: clamp(2.75rem, 14vw, 3.6rem); height: 2.75rem; }
-  .street .welcome p { max-width: 32ch; }
-}
