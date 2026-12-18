@@ -106,6 +106,7 @@
   font-variant-numeric: tabular-nums;
 }
 .street-controls button {
+  position: relative; overflow: hidden;
   display: grid;
   place-items: center;
   width: 3.1rem;
@@ -177,4 +178,17 @@
 @media (min-width: 48.01rem) {
   .support-photo > figure { grid-row: 1; grid-column: 1; }
   .support-photo .frame { border-radius: 0 7rem 0 0; }
+}
+
+/* Carry the gallery press and reveal through to its entry points. */
+@media (prefers-reduced-motion: no-preference) {
+  .street-controls button, .gallery-controls button, .enlarge::after {
+    transition: scale .18s var(--ease), background-color .24s, color .24s;
+  }
+  .street-controls button:active, .gallery-controls button:active, .enlarge:active::after { scale: .94; }
+  @media (hover: hover) {
+    .enlarge:hover::after, .enlarge:focus-visible::after { background: var(--cyan); scale: 1.08; }
+    .gallery__item .frame img { transition: scale .5s var(--ease); }
+    .gallery__item .frame:has(.enlarge:is(:hover, :focus-visible)) img { scale: 1.035; }
+  }
 }
